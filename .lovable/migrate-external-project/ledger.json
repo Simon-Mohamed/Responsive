@@ -1,0 +1,111 @@
+{
+  "source": "code archive",
+  "archive": "iti-presentation-studio-main.zip",
+  "capabilities": [
+    {
+      "capability": "application code",
+      "source": "TanStack Start presentation studio with 43 bundled slides",
+      "outcome": "Migrate the existing presentation experience and preserve slide content and controls.",
+      "status": "in_progress",
+      "next_action": "Port the deck into the current Lovable project and verify its central interactions."
+    },
+    {
+      "capability": "schema",
+      "source": "No database schema or data provider detected",
+      "outcome": "No schema migration required.",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "application records",
+      "source": "No database or record export detected",
+      "outcome": "The deck content is bundled in source code; no external records were found.",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "authentication identities",
+      "source": "No authentication implementation or user export detected",
+      "outcome": "No user accounts to migrate.",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "authorization",
+      "source": "No roles, memberships, or access-control rules detected",
+      "outcome": "No authorization behavior to migrate.",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "Archive includes ITI logo, decorative pattern, and favicon images",
+      "outcome": "Logo and pattern are required by the presentation; favicon is a brand asset.",
+      "status": "pending",
+      "next_action": "Transfer the required images through the Lovable asset flow and retain a real favicon file."
+    },
+    {
+      "capability": "external providers",
+      "source": "No production service integrations detected",
+      "outcome": "No provider connections to preserve.",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "public endpoints",
+      "source": "No application API endpoints detected",
+      "outcome": "No external endpoints to migrate.",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "callbacks",
+      "source": "No OAuth or external callbacks detected",
+      "outcome": "No callbacks to migrate.",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "webhooks",
+      "source": "No webhooks detected",
+      "outcome": "No webhook targets to migrate.",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "schedules",
+      "source": "No scheduled jobs detected",
+      "outcome": "No schedules to migrate.",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "secrets",
+      "source": "No application environment variables detected",
+      "outcome": "No user-owned secrets required.",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "cutover",
+      "source": "Static presentation app with no production integrations",
+      "outcome": "No external service cutover required.",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "verification",
+      "source": "Migrated application preview",
+      "outcome": "Not yet verified in the target project.",
+      "status": "pending",
+      "next_action": "Check build output, routes, slide navigation, speaker notes, fullscreen, and print view."
+    },
+    {
+      "capability": "reference PDF comparison",
+      "source": "Archive documentation and roadmap refer to an original lecture PDF; no PDF was attached",
+      "outcome": "The existing 43-slide deck can be migrated, but its source-PDF alignment cannot yet be checked.",
+      "status": "pending",
+      "next_action": "Request the original PDF and compare slide order and coverage after it is provided."
+    }
+  ]
+}
