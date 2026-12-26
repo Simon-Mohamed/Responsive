@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./content/day-1-source/slides.css";
 /* Ported from the ITI JavaScript presentation (screenshot-perfect/src/styles.css).
    Keep values in step with it. Rules specific to this course are at the end. */
 @theme inline {
@@ -12,6 +13,25 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-input: var(--border);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-secondary: var(--secondary);
+  --color-primary-deep: var(--primary-deep);
+  --color-primary-soft: var(--primary-soft);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-good: var(--good);
+  --color-iti-red: var(--iti-red);
+  --color-iti-red-light: var(--iti-red-light);
+  --color-iti-red-deep: var(--iti-red-deep);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
 }
 :root {
   --radius: 0.625rem;
