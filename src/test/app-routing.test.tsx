@@ -3,7 +3,7 @@ import { createRouter } from "@tanstack/react-router";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { Deck } from "@/components/deck/Deck";
+import { Presentation } from "@/presentation/Presentation";
 import { days } from "@/content";
 import { routeTree } from "@/routeTree.gen";
 
@@ -20,8 +20,15 @@ describe("course", () => {
 
   it("moves forward from the keyboard", () => {
     const onSlide = vi.fn();
-    render(<Deck day={days[0]!} onSlide={onSlide} />);
-    expect(screen.getByText(`1 / ${days[0]!.slides.length}`)).toBeTruthy();
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        observe() {}
+        disconnect() {}
+      },
+    );
+    render(<Presentation deck={days[0]!} search={{}} onSlideChange={onSlide} />);
+    expect(screen.getByRole("progressbar")).toBeTruthy();
     fireEvent.keyDown(window, { key: "ArrowRight" });
     expect(onSlide).toHaveBeenCalledWith(days[0]!.slides[1]!.id);
   });

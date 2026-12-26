@@ -1,28 +1,15 @@
-import { Cover, Section } from "@/components/slides/templates";
-import type { Day } from "./types";
+import { cover, section } from "@/components/slides/templates";
+import type { Deck } from "@/presentation/types";
 
-export const day2: Day = {
+export const day2: Deck = {
+  day: 2,
   slug: "day-2",
-  label: "Day 2",
   title: "Responsive Layouts & Techniques",
   slides: [
-    {
-      id: "d2-welcome",
-      title: "Welcome",
-      kind: "cover",
-      render: () => (
-        <Cover
-          day={2}
-          title="Responsive Layouts & Techniques"
-          purpose="Turning the fundamentals into flexible layouts."
-        />
-      ),
-    },
-    {
-      id: "d2-section-demo",
-      title: "Section divider",
-      kind: "section",
-      render: () => <Section title="Section title" note="Structural demo" />,
-    },
+    cover(
+      "d2-welcome",
+      "Responsive Layouts & Techniques: turning the fundamentals into flexible layouts.",
+    ),
+    section("d2-section-demo", 1, "Section title", "Structural demo"),
   ],
 };

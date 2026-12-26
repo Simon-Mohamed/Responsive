@@ -3,14 +3,14 @@ import { ViewportDemo } from "@/components/slides/ViewportDemo";
 import {
   Comparison,
   Concept,
-  Cover,
+  cover,
   Devices,
+  lesson,
   Practice,
-  Recap,
-  Reveal,
-  Section,
+  Rules,
+  section,
 } from "@/components/slides/templates";
-import type { Day } from "./types";
+import type { Deck } from "@/presentation/types";
 
 // Cover and section are course structure. Slides marked "Structural demo" only
 // exercise the templates; delete them when the real Day 1 material arrives.
@@ -26,89 +26,54 @@ const demoHtml = `<div class="demo">
   <div>C</div>
 </div>`;
 
-export const day1: Day = {
+export const day1: Deck = {
+  day: 1,
   slug: "day-1",
-  label: "Day 1",
   title: "Responsive Web Design Fundamentals",
   slides: [
-    {
-      id: "d1-welcome",
-      title: "Welcome",
-      kind: "cover",
-      render: () => (
-        <Cover
-          day={1}
-          title="Responsive Web Design Fundamentals"
-          purpose="Building the foundation for pages that work on any screen."
-        />
-      ),
-    },
-    {
-      id: "d1-section-demo",
-      title: "Section divider",
-      kind: "section",
-      render: () => <Section title="Section title" note="Structural demo" />,
-    },
-    {
-      id: "d1-demo-concept",
-      title: "Structural demo: concept",
-      steps: 3,
-      render: (step) => (
-        <Concept lead="Structural demo: a short statement of the idea goes here.">
-          <ul className="points">
-            {["First point", "Second point", "Third point"].map((p, i) => (
-              <Reveal key={p} show={step > i}>
-                <li>{p}</li>
-              </Reveal>
-            ))}
-          </ul>
+    cover(
+      "d1-welcome",
+      "Responsive Web Design Fundamentals: building the foundation for pages that work on any screen.",
+    ),
+    section("d1-section-demo", 1, "Section title", "Structural demo"),
+    lesson(
+      "d1-demo-concept",
+      "Structural demo: concept",
+      (step) => (
+        <Concept lead="A short statement of the idea goes here.">
+          <Rules step={step} items={["First point", "Second point", "Third point"]} />
         </Concept>
       ),
-    },
-    {
-      id: "d1-demo-code",
-      title: "Structural demo: code",
-      render: () => (
-        <CodeExample
-          editable
-          preview
-          files={[
-            { name: "styles.css", lang: "css", code: demoCss },
-            { name: "index.html", lang: "html", code: demoHtml },
-          ]}
-        />
-      ),
-    },
-    {
-      id: "d1-demo-compare",
-      title: "Structural demo: comparison",
-      render: () => (
-        <Comparison
-          left={{ heading: "Before", body: <p>Structural demo</p> }}
-          right={{ heading: "After", body: <p>Structural demo</p> }}
-        />
-      ),
-    },
-    { id: "d1-demo-diagram", title: "Structural demo: device diagram", render: () => <Devices /> },
-    {
-      id: "d1-demo-interactive",
-      title: "Structural demo: live viewport",
-      render: () => <ViewportDemo html={demoHtml} css={demoCss} />,
-    },
-    {
-      id: "d1-demo-practice",
-      title: "Structural demo: practice",
-      render: () => (
-        <Practice
-          task="Structural demo: state the challenge here."
-          checks={["Success check one", "Success check two"]}
-        />
-      ),
-    },
-    {
-      id: "d1-demo-recap",
-      title: "Structural demo: recap",
-      render: () => <Recap items={["Takeaway one", "Takeaway two", "Takeaway three"]} />,
-    },
+      { steps: 3 },
+    ),
+    lesson("d1-demo-code", "Structural demo: code", () => (
+      <CodeExample
+        editable
+        preview
+        files={[
+          { name: "styles.css", lang: "css", code: demoCss },
+          { name: "index.html", lang: "html", code: demoHtml },
+        ]}
+      />
+    )),
+    lesson("d1-demo-compare", "Structural demo: comparison", () => (
+      <Comparison
+        left={{ heading: "Before", body: <p>Structural demo</p> }}
+        right={{ heading: "After", body: <p>Structural demo</p> }}
+      />
+    )),
+    lesson("d1-demo-diagram", "Structural demo: device diagram", () => <Devices />),
+    lesson("d1-demo-interactive", "Structural demo: live viewport", () => (
+      <ViewportDemo html={demoHtml} css={demoCss} />
+    )),
+    lesson("d1-demo-practice", "Structural demo: practice", () => (
+      <Practice
+        task="State the challenge here."
+        checks={["Success check one", "Success check two"]}
+      />
+    )),
+    lesson("d1-demo-recap", "Structural demo: recap", () => (
+      <Rules items={["Takeaway one", "Takeaway two", "Takeaway three"]} />
+    )),
   ],
 };

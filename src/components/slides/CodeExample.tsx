@@ -19,18 +19,26 @@ export function CodeExample({ files, preview, editable }: Props) {
   const file = draft[active]!;
 
   return (
-    <div className={preview ? "code-wrap has-preview" : "code-wrap"}>
-      <div className="code">
-        <div className="code-bar">
+    <div className={preview ? "rwd-code ls-cols is-two" : "rwd-code ls-cols"}>
+      <div className="ls-code ls-code-sm" style={{ height: "100%" }}>
+        <div className="ls-btnrow">
           {files.map((f, i) => (
-            <button key={f.name} aria-pressed={i === active} onClick={() => setActive(i)}>
+            <button
+              key={f.name}
+              className={i === active ? "ls-btn is-on" : "ls-btn"}
+              aria-pressed={i === active}
+              onClick={() => setActive(i)}
+            >
               {f.name}
             </button>
           ))}
           {editable && (
-            <span>
-              <button onClick={() => setRan(draft)}>Run</button>
+            <>
+              <button className="ls-btn" onClick={() => setRan(draft)}>
+                Run
+              </button>
               <button
+                className="ls-btn"
                 onClick={() => {
                   setDraft(files);
                   setRan(files);
@@ -38,7 +46,7 @@ export function CodeExample({ files, preview, editable }: Props) {
               >
                 Reset
               </button>
-            </span>
+            </>
           )}
         </div>
         {editable ? (

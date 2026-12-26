@@ -1,28 +1,15 @@
-import { Cover, Section } from "@/components/slides/templates";
-import type { Day } from "./types";
+import { cover, section } from "@/components/slides/templates";
+import type { Deck } from "@/presentation/types";
 
-export const day3: Day = {
+export const day3: Deck = {
+  day: 3,
   slug: "day-3",
-  label: "Day 3",
   title: "Advanced Responsive Design & Practical Application",
   slides: [
-    {
-      id: "d3-welcome",
-      title: "Welcome",
-      kind: "cover",
-      render: () => (
-        <Cover
-          day={3}
-          title="Advanced Responsive Design & Practical Application"
-          purpose="Applying what you know to complete, real pages."
-        />
-      ),
-    },
-    {
-      id: "d3-section-demo",
-      title: "Section divider",
-      kind: "section",
-      render: () => <Section title="Section title" note="Structural demo" />,
-    },
+    cover(
+      "d3-welcome",
+      "Advanced Responsive Design & Practical Application: applying what you know to complete, real pages.",
+    ),
+    section("d3-section-demo", 1, "Section title", "Structural demo"),
   ],
 };

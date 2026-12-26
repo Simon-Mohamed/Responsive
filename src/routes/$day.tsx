@@ -1,30 +1,36 @@
-import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
-import { useCallback } from "react";
-import { Deck } from "@/components/deck/Deck";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { findDay } from "@/content";
+import { Presentation } from "@/presentation/Presentation";
+import { validateDeckSearch } from "@/presentation/types";
 
 export const Route = createFileRoute("/$day")({
-  validateSearch: (s: { slide?: unknown }): { slide?: string } =>
-    typeof s.slide === "string" ? { slide: s.slide } : {},
+  validateSearch: validateDeckSearch,
   beforeLoad: ({ params }) => {
     if (!findDay(params.day)) throw notFound();
   },
   head: ({ params }) => {
     const day = findDay(params.day);
-    const title = day ? `${day.label}: ${day.title}` : "Responsive Web Design";
+    const title = day
+      ? `Day ${day.day} — ITI Responsive Web Design Course`
+      : "ITI Responsive Web Design";
     return { meta: [{ title }, { property: "og:title", content: title }] };
   },
-  component: DayPage,
+  component: DayPresentation,
 });
 
-function DayPage() {
-  const { day: slug } = Route.useParams();
-  const { slide } = Route.useSearch();
-  const navigate = useNavigate({ from: Route.fullPath });
-  const onSlide = useCallback(
-    (id: string) => void navigate({ search: { slide: id }, replace: true }),
-    [navigate],
+function DayPresentation() {
+  const { day } = Route.useParams();
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const deck = findDay(day)!;
+  return (
+    <Presentation
+      key={deck.slug}
+      deck={deck}
+      search={search}
+      onSlideChange={(slide) => {
+        void navigate({ to: ".", search: (previous) => ({ ...previous, slide }), replace: true });
+      }}
+    />
   );
-  const day = findDay(slug)!;
-  return <Deck key={day.slug} day={day} slideId={slide} onSlide={onSlide} />;
 }

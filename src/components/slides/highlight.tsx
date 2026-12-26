@@ -8,6 +8,14 @@ const patterns: Record<Lang, RegExp> = {
   css: /(?<comment>\/\*[\s\S]*?\*\/)|(?<string>"[^"]*"|'[^']*')|(?<tag>@[\w-]+|[.#]?[a-zA-Z][\w-]*(?=[^{};]*\{))|(?<attr>[\w-]+(?=\s*:))|(?<number>#[0-9a-fA-F]{3,8}\b|-?\d*\.?\d+(?:px|rem|em|%|vw|vh|fr)?)/g,
 };
 
+const tone: Record<string, string> = {
+  tag: "k",
+  attr: "f",
+  string: "s",
+  number: "n",
+  comment: "c",
+};
+
 export function highlight(code: string, lang: Lang): ReactNode[] {
   const out: ReactNode[] = [];
   let last = 0;
@@ -15,7 +23,7 @@ export function highlight(code: string, lang: Lang): ReactNode[] {
     const kind = Object.entries(m.groups ?? {}).find(([, v]) => v !== undefined)?.[0];
     out.push(
       code.slice(last, m.index),
-      <span key={m.index} className={`tk-${kind}`}>
+      <span key={m.index} className={`tok-${kind && tone[kind]}`}>
         {m[0]}
       </span>,
     );

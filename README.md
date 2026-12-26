@@ -1,29 +1,30 @@
 # Responsive Web Design: 3-day ITI course
 
 Slides at `/day-1`, `/day-2`, `/day-3`. Deep link with `?slide=<id>`; `/` opens Day 1.
-Keys: arrows / Space / PageUp / PageDown, Home, End, F (fullscreen).
+Keys: arrows / Space / PageUp / PageDown, Home, End, F (present), G (overview), ? (shortcuts).
+
+## Visual identity
+
+Ported from the ITI JavaScript deck (`Simon-Mohamed/screenshot-perfect`): `src/presentation/`
+and the `.slide-*` / `.ls-*` rules in `src/styles.css`. Slides are a 1920x1080 canvas;
+portrait phones reflow instead.
 
 ## Structure
 
-- `src/content/` slide data, one file per day (the only place to add course material)
+- `src/content/` one file per day (the only place to add course material)
 - `src/components/slides/` templates, `CodeExample`, `ViewportDemo`
-- `src/components/deck/Deck.tsx` navigation, progress, 16:9 scaling and small-screen reflow
-- `src/routes/$day.tsx` one route serving every day
+- `src/presentation/` shell, navigation, slide frame
 
 ## Add a slide
 
-Append to the day's `slides` array; order in the array is order on screen.
+Append to the day's `slides` array, with a unique id that never changes:
 
 ```tsx
-{ id: "d1-my-topic", title: "My topic", render: () => <Concept lead="..." /> }
+lesson("d1-my-topic", "My topic", () => <Concept lead="..." />);
 ```
 
-Ids must be unique and stable. For progressive reveal set `steps: n` and use
-`render: (step) => <Reveal show={step > 0}>...</Reveal>`.
-Templates: `Cover`, `Section`, `Concept`, `Comparison`, `Devices`, `Practice`, `Recap`,
-`CodeExample` (tabs, `preview`, `editable` with Run/Reset), `ViewportDemo`.
-Any React node also works. A slide is 1280x720; split content rather than letting it overflow,
-and check it on a phone too.
+Also: `cover`, `section`, and `Rules`, `Comparison`, `Practice`, `Devices`, `CodeExample`,
+`ViewportDemo`. For reveals pass `{ steps: n }` and use the `step` argument.
 
 ## Add a day
 
