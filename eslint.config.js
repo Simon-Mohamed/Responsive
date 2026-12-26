@@ -6,7 +6,16 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", ".output", ".vinxi", ".oj-cache"] },
+  {
+    ignores: [
+      "src/css-deck/slides/**",
+      "src/css-deck/CssDeck.tsx",
+      "dist",
+      ".output",
+      ".vinxi",
+      ".oj-cache",
+    ],
+  },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],

@@ -9,6 +9,12 @@ Ported from the ITI JavaScript deck (`Simon-Mohamed/screenshot-perfect`): `src/p
 and the `.slide-*` / `.ls-*` rules in `src/styles.css`. Slides are a 1920x1080 canvas;
 portrait phones reflow instead.
 
+## Day 1
+
+`/day-1` is the CSS course deck, unchanged: slides in `src/css-deck/slides/` and
+`src/css-deck.css` are byte copies from `iti-css-slides` (do not reformat). Order is set in
+`src/css-deck/frames.tsx`; `?slide=N` counts build steps. The sections below cover Days 2 and 3.
+
 ## Structure
 
 - `src/content/` one file per day (the only place to add course material)
