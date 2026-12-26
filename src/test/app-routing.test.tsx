@@ -1,17 +1,28 @@
 import { QueryClient } from "@tanstack/react-query";
-import { createRouter, rootRouteId } from "@tanstack/react-router";
-import { describe, expect, it } from "vitest";
+import { createRouter } from "@tanstack/react-router";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 
+import { Deck } from "@/components/deck/Deck";
+import { days } from "@/content";
 import { routeTree } from "@/routeTree.gen";
 
-// Match routes without running loaders or rendering: loaders may need a server or
-// network the test run lacks, and jsdom never loads the stylesheets React waits on.
-describe("App routing", () => {
-  it("matches a page for / instead of falling back to not found", () => {
+describe("course", () => {
+  it("matches every day route", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    for (const d of days) expect(router.matchRoutes(`/${d.slug}`).at(-1)?.routeId).toBe("/$day");
+  });
 
-    const matches = router.matchRoutes("/");
+  it("has unique slide ids across the course", () => {
+    const ids = days.flatMap((d) => d.slides.map((s) => s.id));
+    expect(new Set(ids).size).toBe(ids.length);
+  });
 
-    expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+  it("moves forward from the keyboard", () => {
+    const onSlide = vi.fn();
+    render(<Deck day={days[0]!} onSlide={onSlide} />);
+    expect(screen.getByText(`1 / ${days[0]!.slides.length}`)).toBeTruthy();
+    fireEvent.keyDown(window, { key: "ArrowRight" });
+    expect(onSlide).toHaveBeenCalledWith(days[0]!.slides[1]!.id);
   });
 });

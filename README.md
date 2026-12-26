@@ -1,26 +1,36 @@
-# Arabic Ai Lecture Deck
+# Responsive Web Design: 3-day ITI course
 
-/skill:migrate-external-project Source: code archive. Migrate the attached project into Lovable.
+Slides at `/day-1`, `/day-2`, `/day-3`. Deep link with `?slide=<id>`; `/` opens Day 1.
+Keys: arrows / Space / PageUp / PageDown, Home, End, F (fullscreen).
 
-This project was built with [Lovable](https://lovable.dev).
+## Structure
 
-**Live app**: https://arabic-ai-lecture-deck.lovable.app
+- `src/content/` slide data, one file per day (the only place to add course material)
+- `src/components/slides/` templates, `CodeExample`, `ViewportDemo`
+- `src/components/deck/Deck.tsx` navigation, progress, 16:9 scaling and small-screen reflow
+- `src/routes/$day.tsx` one route serving every day
 
-## Build with Lovable
+## Add a slide
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/1b8c4b3a-8108-450f-8a0e-f687f6796a68).
+Append to the day's `slides` array; order in the array is order on screen.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```tsx
+{ id: "d1-my-topic", title: "My topic", render: () => <Concept lead="..." /> }
 ```
+
+Ids must be unique and stable. For progressive reveal set `steps: n` and use
+`render: (step) => <Reveal show={step > 0}>...</Reveal>`.
+Templates: `Cover`, `Section`, `Concept`, `Comparison`, `Devices`, `Practice`, `Recap`,
+`CodeExample` (tabs, `preview`, `editable` with Run/Reset), `ViewportDemo`.
+Any React node also works. A slide is 1280x720; split content rather than letting it overflow,
+and check it on a phone too.
+
+## Add a day
+
+Create `src/content/day-4.tsx` and add it to `days` in `src/content/index.ts`.
+
+## Checks
+
+`bun run test && bun run lint && bun run build`
+
+This repository is connected to Lovable: see `AGENTS.md` and never rewrite published history.
