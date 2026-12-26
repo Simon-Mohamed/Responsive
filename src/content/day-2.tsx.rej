@@ -1,0 +1,16 @@
+diff a/src/content/day-2.tsx b/src/content/day-2.tsx	(rejected hunks)
+@@ -4,12 +4,9 @@ import type { Deck } from "@/presentation/types";
+ export const day2: Deck = {
+   day: 2,
+   slug: "day-2",
+-  title: "Responsive Layouts & Techniques",
++  title: "Bootstrap",
+   slides: [
+-    cover(
+-      "d2-welcome",
+-      "Responsive Layouts & Techniques: turning the fundamentals into flexible layouts.",
+-    ),
++    cover("d2-welcome", "Turning the fundamentals into flexible layouts.", "Bootstrap"),
+     section("d2-section-demo", 1, "Section title", "Structural demo"),
+   ],
+ };
