@@ -1,0 +1,214 @@
+.lab,
+.story {
+  display: flex;
+  gap: 40px;
+  margin-top: 28px;
+  height: 520px;
+}
+.lab-side {
+  width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.lab-row,
+.story-side {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.lab-row b {
+  width: 100%;
+  font:
+    700 20px "JetBrains Mono",
+    monospace;
+  color: #74c0fc;
+}
+.lab button,
+.story button {
+  font:
+    500 20px "JetBrains Mono",
+    monospace;
+  padding: 8px 16px;
+  border: 2px solid #5c5052;
+  border-radius: 10px;
+  color: #f1f3f5;
+  cursor: pointer;
+}
+.lab button[aria-pressed="true"],
+.story button[aria-pressed="true"] {
+  background: #c92a2a;
+  border-color: #ff6b6b;
+}
+.lab-code {
+  margin: 0;
+  padding: 22px;
+  border-radius: 14px;
+  background: #241a1c;
+  color: #e9ecef;
+  font:
+    500 21px/1.5 "JetBrains Mono",
+    monospace;
+  white-space: pre;
+}
+.lab-code .is-live {
+  color: #8ce99a;
+}
+.lab-stage {
+  flex: 1;
+  box-sizing: border-box;
+  padding: 18px;
+  border: 3px dashed #9775fa;
+  border-radius: 14px;
+  background: rgb(151 117 250 / 0.12);
+}
+.lab-stage i {
+  display: grid;
+  place-items: center;
+  min-width: 140px;
+  min-height: 90px;
+  border-radius: 10px;
+  background: #2b8a3e;
+  border: 3px solid #8ce99a;
+  color: #fff;
+  font:
+    700 34px "Cairo",
+    sans-serif;
+  font-style: normal;
+}
+.lab-stage i:nth-child(2) {
+  padding-block: 34px;
+}
+.story-side {
+  width: 260px;
+  flex-direction: column;
+  align-items: stretch;
+  align-content: flex-start;
+}
+.story > .lab-code {
+  width: 620px;
+  white-space: pre-wrap;
+}
+.chip {
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 2px solid #5c5052;
+  font:
+    700 22px "Cairo",
+    sans-serif;
+  opacity: 0.45;
+  transition:
+    opacity 0.4s,
+    background 0.4s;
+}
+.chip.is-on {
+  opacity: 1;
+  background: #c92a2a;
+  border-color: #ff6b6b;
+  color: #fff;
+}
+
+/* The example page: unstyled HTML first, then one layer at a time. */
+.page {
+  container-type: inline-size;
+  align-self: flex-start;
+  margin-inline: auto;
+  width: 940px;
+  max-width: 100%;
+  min-height: 500px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  color: #111;
+  font:
+    22px/1.4 "Times New Roman",
+    serif;
+  transition: width 0.6s ease;
+  padding-bottom: 20px;
+}
+.page-bar {
+  padding: 8px 18px;
+  background: #e9ecef;
+  font:
+    500 16px "JetBrains Mono",
+    monospace;
+}
+.page nav,
+.page h3,
+.page p,
+.page-cards {
+  margin: 12px 24px;
+}
+.page h3 {
+  font-size: 34px;
+}
+.page nav span {
+  display: block;
+  color: #1c4ed8;
+  text-decoration: underline;
+}
+.page section {
+  margin-bottom: 6px;
+  transition: all 0.4s;
+}
+.page:not(.stage-0) {
+  font-family: "DM Sans", sans-serif;
+}
+.page:not(.stage-0) nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 28px;
+}
+.page:not(.stage-0) nav span {
+  color: #c92a2a;
+  text-decoration: none;
+  font-weight: 700;
+}
+.page:not(.stage-0) h3 {
+  font:
+    800 46px/1.15 "Cairo",
+    sans-serif;
+}
+.page:is(.stage-2, .stage-3) .page-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.page:is(.stage-2, .stage-3) section {
+  min-height: 150px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #fff0f0;
+  border-top: 8px solid #c92a2a;
+  font-weight: 700;
+}
+@container (max-width: 700px) {
+  .page.stage-3 .page-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@container (max-width: 450px) {
+  .page.stage-3 .page-cards {
+    grid-template-columns: 1fr;
+  }
+  .page.stage-3 section {
+    min-height: 0;
+    padding: 10px 16px;
+  }
+  .page.stage-3 nav {
+    justify-content: center;
+    gap: 16px;
+  }
+  .page.stage-3 h3 {
+    font-size: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .page section,
+  .chip {
+    transition: none;
+  }
+}
