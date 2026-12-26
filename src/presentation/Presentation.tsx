@@ -44,6 +44,9 @@ export function Presentation({
         return setReveal({ id: current.id, step: step + 1 });
       if (action === "previous" && current && step > 0)
         return setReveal({ id: current.id, step: step - 1 });
+      // Going back into a multi-step slide lands on its last step.
+      const before = action === "previous" ? deck.slides[index - 1] : undefined;
+      if (before) setReveal({ id: before.id, step: before.steps ?? 0 });
       const slide = deck.slides[nextIndex(index, deck.slides.length, action)];
       if (slide && slide.id !== current?.id) onSlideChange(slide.id);
     },
@@ -168,7 +171,7 @@ export function Presentation({
   const CurrentSlide = current.component;
   return (
     <main
-      className={`presentation ${flow ? "is-flow" : ""} ${fullscreen ? "is-fullscreen" : ""} ${fullscreen && idle ? "is-idle" : ""}`}
+      className={`presentation ${flow && !current?.fixedCanvas ? "is-flow" : ""} ${fullscreen ? "is-fullscreen" : ""} ${fullscreen && idle ? "is-idle" : ""}`}
       onPointerMove={wake}
     >
       <div className="deck-topline">

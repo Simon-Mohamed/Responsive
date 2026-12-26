@@ -13,6 +13,8 @@ export interface SlideDefinition {
   id: string;
   title: string;
   steps?: number;
+  /** Positioned on the 1920x1080 canvas, so it is scaled and never reflowed. */
+  fixedCanvas?: boolean;
   component: ComponentType<SlideProps>;
 }
 export interface Deck {
