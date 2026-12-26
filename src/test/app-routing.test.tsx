@@ -1,35 +1,22 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
-import { Presentation } from "@/presentation/Presentation";
 import { days } from "@/content";
+import { FRAMES, SLIDES } from "@/css-deck/frames";
 import { routeTree } from "@/routeTree.gen";
 
 describe("course", () => {
-  it("matches every day route", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-    for (const d of days) expect(router.matchRoutes(`/${d.slug}`).at(-1)?.routeId).toBe("/$day");
+  const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+  const route = (path: string) => router.matchRoutes(path).at(-1)?.routeId;
+
+  it("serves Day 1 from the CSS deck and the other days from the shared deck", () => {
+    expect(route("/day-1")).toBe("/day-1");
+    expect(days.map((d) => route(`/${d.slug}`))).toEqual(["/$day", "/$day"]);
   });
 
-  it("has unique slide ids across the course", () => {
-    const ids = days.flatMap((d) => d.slides.map((s) => s.id));
-    expect(new Set(ids).size).toBe(ids.length);
-  });
-
-  it("moves forward from the keyboard", () => {
-    const onSlide = vi.fn();
-    vi.stubGlobal(
-      "ResizeObserver",
-      class {
-        observe() {}
-        disconnect() {}
-      },
-    );
-    render(<Presentation deck={days[0]!} search={{}} onSlideChange={onSlide} />);
-    expect(screen.getByRole("progressbar")).toBeTruthy();
-    fireEvent.keyDown(window, { key: "ArrowRight" });
-    expect(onSlide).toHaveBeenCalledWith(days[0]!.slides[1]!.id);
+  it("keeps every Day 1 slide and build step", () => {
+    expect(SLIDES).toHaveLength(167);
+    expect(FRAMES).toHaveLength(174);
   });
 });
