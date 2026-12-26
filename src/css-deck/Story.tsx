@@ -22,22 +22,49 @@ function Page({ stage, width }: { stage: number; width?: number }) {
   );
 }
 
-const markup = `<nav> … </nav>
-<h3>Design for every screen</h3>
-<p>One page. Any device.</p>
-<div class="cards"> … </div>`;
+// Real layouts, not pictures: each screen renders the page at its own width, then is scaled down.
+const screens = [
+  { name: "desktop", label: "Desktop", width: 940 },
+  { name: "tablet", label: "Tablet", width: 640 },
+  { name: "phone", label: "Phone", width: 360 },
+];
 
 export function Opening({ step, n }: { step: number; n: number }) {
   return (
-    <Slide tone="ink" module="responsive-design" n={n}>
-      <Title size="md" lead="Responsive Web Design · Day 1">
-        {step ? "Then CSS shapes it" : "It starts as structure"}
-      </Title>
-      <div className="story">
-        <pre className="lab-code">
-          {step ? ".page {\n  display: flex;\n  display: grid;\n  @media … { }\n}" : markup}
-        </pre>
-        <Page stage={step ? 3 : 0} />
+    <Slide tone="ink" n={n} bare>
+      <div className={step ? "hero is-styled" : "hero"}>
+        <div className="hero-bg" aria-hidden="true">
+          <span className="hero-grid" />
+          <span className="hero-light" />
+          <span className="hero-shape one" />
+          <span className="hero-shape two" />
+        </div>
+        <div className="hero-copy">
+          <p className="hero-kicker">ITI Menoufia · Day 01</p>
+          <h1>
+            Responsive
+            <br />
+            Web <em>Design</em>
+          </h1>
+          <p className="hero-sub">
+            One page that adapts to every screen, built with Flexbox, CSS Grid and media queries.
+          </p>
+          <p className="hero-state">
+            <span className={step ? "" : "is-on"}>HTML structure</span>
+            <i>→</i>
+            <span className={step ? "is-on" : ""}>Responsive CSS</span>
+          </p>
+        </div>
+        <div className="hero-devices">
+          {screens.map((d) => (
+            <figure key={d.name} className={`device ${d.name}`}>
+              <div className="screen">
+                <Page stage={step ? 3 : 0} width={d.width} />
+              </div>
+              <figcaption>{d.label}</figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </Slide>
   );
