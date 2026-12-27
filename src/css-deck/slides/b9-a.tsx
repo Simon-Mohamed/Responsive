@@ -328,7 +328,7 @@ const whatIsGrid: SlideDef = {
               ["#fff9db", "Visualize your schedule", 3],
               ["#f1f3f5", "See every project at a glance", 0],
               ["#e6fcf5", "Forecast your income", 4],
-              ["#f8f0fc", "Track what is overdue", 2],
+              ["#eef4ff", "Track what is overdue", 2],
             ].map(([bg, t, k], i) => (
               <div
                 key={i}
@@ -345,7 +345,7 @@ const whatIsGrid: SlideDef = {
                       style={{
                         width: 34,
                         height: 30 + ((j * 37 + i * 23) % 90),
-                        background: ["#4c6ef5", "#51cf66", "#ff922b", "#9775fa"][(j + i) % 4],
+                        background: ["#4c6ef5", "#2ec4b6", "#4cb8ff", "#7f9cf5"][(j + i) % 4],
                         borderRadius: 4,
                       }}
                     />
@@ -623,7 +623,7 @@ const guide1: SlideDef = {
               {[
                 "#ffc9c9",
                 "#a5d8ff",
-                "#d0bfff",
+                "#c4d6fb",
                 "#c3fae8",
                 "#ffec99",
                 "#ffd8a8",
@@ -695,7 +695,7 @@ const guide2: SlideDef = {
                     style={{
                       width: 6,
                       height: 14 + ((i * 41) % 90),
-                      background: "#7048e8",
+                      background: "#4a78d0",
                       borderRadius: 3,
                     }}
                   />
@@ -716,7 +716,7 @@ const Step123 = ({ t, k }: { t: string; k: number }) => (
   >
     <span
       className="grid place-items-center rounded-2xl text-[40px]"
-      style={{ width: 90, height: 90, background: ["#dbe4ff", "#e5dbff", "#d3f9d8"][k] }}
+      style={{ width: 90, height: 90, background: ["#dbe4ff", "#dbe6fd", "#d3f9d8"][k] }}
     >
       {["⬆", "⚙", "⬇"][k]}
     </span>

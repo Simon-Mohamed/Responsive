@@ -271,7 +271,7 @@ type Look = keyof typeof looks;
 
 /** The Flexbox introduction in three backgrounds, switchable on the slide while we choose one. */
 function Chapter({ n }: { n: number }) {
-  const [look, setLook] = useState<Look>("dark");
+  const [look, setLook] = useState<Look>("red");
   return (
     <Slide tone={looks[look]} module="flexbox" n={n} bare>
       <div className={`art fx ${look}`}>
@@ -341,3 +341,44 @@ export const samples: Record<string, (n: number) => ReactNode> = {
   Flexbox: (n) => <Chapter n={n} />,
   "Selecting breakpoints (design-led)": (n) => <Design n={n} />,
 };
+
+export function Opening({ n }: { n: number }) {
+  return (
+    <Page n={n} module="responsive-design" look="opening">
+      <div className="hello">
+        <small>ITI MENOUFIA · DAY 01</small>
+        <h2>
+          Responsive
+          <br />
+          Web <em>Design</em>
+        </h2>
+        <p>One page that fits every screen: Flexbox, CSS Grid and media queries.</p>
+      </div>
+      {[6, 4, 4].map((count, i) => (
+        <div key={i} className={`screen s${i + 1}`} style={{ "--i": i } as object}>
+          {boxes(count)}
+        </div>
+      ))}
+    </Page>
+  );
+}
+
+export function Closing({ n }: { n: number }) {
+  return (
+    <Slide tone="red" module="responsive-design" n={n} bare>
+      <div className="art closing">
+        <h2>One page. Every screen.</h2>
+        <div className="layers">
+          {["Flexbox", "CSS Grid", "Media queries"].map((t, i) => (
+            <div key={t} style={{ "--i": i } as object}>
+              <b>{t}</b>
+              <p>{boxes(3)}</p>
+            </div>
+          ))}
+        </div>
+        <p className="motto">People Develop Countries. Countries Develop People.</p>
+        <img src="/iti-pattern.png" alt="" />
+      </div>
+    </Slide>
+  );
+}

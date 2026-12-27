@@ -111,7 +111,7 @@ const cssProps = def("CSS properties — layout", (n) => (
           <span className="text-[48px] font-bold" style={{ color: FX.orange }}>
             {c.t}
           </span>
-          <span className="text-[30px] font-bold" style={{ color: "#b197fc" }}>
+          <span className="text-[30px] font-bold" style={{ color: "#a5bbff" }}>
             {c.d}
           </span>
           {c.l.map((x) => (
@@ -507,7 +507,7 @@ const nfVsFlex = def("Normal flow vs flexbox", (n) => (
   >
     <div className="relative mt-4 grid grid-cols-2 gap-16" style={{ width: 1500 }}>
       <div>
-        <div className="text-[40px] font-bold" style={{ color: "#da77f2" }}>
+        <div className="text-[40px] font-bold" style={{ color: "#f57aa5" }}>
           Normal flow
         </div>
         <div className="mb-4 mt-2 text-[24px] opacity-70">
@@ -524,7 +524,7 @@ const nfVsFlex = def("Normal flow vs flexbox", (n) => (
         </div>
       </div>
       <div>
-        <div className="text-[40px] font-bold" style={{ color: "#da77f2" }}>
+        <div className="text-[40px] font-bold" style={{ color: "#f57aa5" }}>
           Flexbox
         </div>
         <div className="mb-4 mt-2 text-[24px] opacity-70">
@@ -629,7 +629,7 @@ const nfCompareAlign = def("Normal flow vs flexbox — text-align", (n) => (
   >
     <div className="relative mt-2 grid grid-cols-2 gap-16" style={{ width: 1500 }}>
       <div>
-        <div className="text-[36px] font-bold" style={{ color: "#da77f2" }}>
+        <div className="text-[36px] font-bold" style={{ color: "#f57aa5" }}>
           Normal flow
         </div>
         <Cap prop="text-align" value="center" size={22} />
@@ -639,7 +639,7 @@ const nfCompareAlign = def("Normal flow vs flexbox — text-align", (n) => (
         <NF w={560} align="center" />
       </div>
       <div>
-        <div className="text-[36px] font-bold" style={{ color: "#da77f2" }}>
+        <div className="text-[36px] font-bold" style={{ color: "#f57aa5" }}>
           Flexbox
         </div>
         <Cap prop="text-align" value="center" size={22} />

@@ -53,6 +53,24 @@ export function Slide({
   );
 }
 
+export function Opener(p: { n: number; module: string; title: string; topics: string[] }) {
+  return (
+    <Slide tone="red" module={p.module} n={p.n} bare>
+      <div className="art opener">
+        <h2>{p.title}</h2>
+        <ol>
+          {p.topics.map((t, i) => (
+            <li key={t} style={{ "--i": i } as CSSProperties}>
+              {t};
+            </li>
+          ))}
+        </ol>
+        <img src="/iti-pattern.png" alt="" />
+      </div>
+    </Slide>
+  );
+}
+
 export function Cascade({ className = "" }: { className?: string }) {
   return (
     <span className={`cascade ${className}`}>
@@ -498,124 +516,17 @@ export type SlideDef = {
 };
 
 /** Module-level opener (red): huge outlined number, title and a topic stack. */
-export function ModuleOpener({
-  n,
-  num,
-  module,
-  title,
-  topics,
-  icon,
-}: {
-  n: number;
-  num: string;
-  module: string;
-  title: string;
-  topics: string[];
-  icon: ReactNode;
+export function ModuleOpener(p: {
+  n: number; num?: string; tone?: Tone; module: string; parent?: string; title: string;
+  selector?: string; items?: string[]; topics?: string[]; icon: ReactNode; track?: number;
 }) {
-  return (
-    <Slide tone="red" module={module} n={n} bare>
-      <div className="absolute right-[90px] top-[70px] z-0 text-white/95" style={{ opacity: 0.2 }}>
-        <div
-          className="outline-num"
-          style={{ fontSize: 760, color: "transparent", WebkitTextStroke: "5px #fff" }}
-        >
-          {num}
-        </div>
-      </div>
-      <div className="absolute left-[150px] top-[230px] z-10 flex items-center gap-8">
-        <span className="grid h-[132px] w-[132px] place-items-center rounded-[48px_16px_48px_16px] bg-white text-primary shadow-[0_30px_60px_-24px_oklch(0.2_0.1_25/0.6)]">
-          {icon}
-        </span>
-        <span className="kick opacity-90">Module {num}</span>
-      </div>
-      <h1
-        className="slide-title-lg absolute left-[150px] top-[400px] z-10 w-[1200px]"
-        style={{ fontSize: 150 }}
-      >
-        {title}
-      </h1>
-      <div className="absolute left-[150px] top-[760px] z-10 flex flex-wrap gap-x-5 gap-y-4">
-        {topics.map((t, i) => (
-          <span
-            key={t}
-            className="fade-in inline-flex items-center gap-4 rounded-[18px_6px_18px_6px] bg-white/15 px-7 py-4 text-[32px] font-semibold backdrop-blur-sm"
-            style={{ animationDelay: `${i * 0.08}s` }}
-          >
-            <span className="mono text-[24px] opacity-70">{String(i + 1).padStart(2, "0")}</span>
-            {t}
-          </span>
-        ))}
-      </div>
-    </Slide>
-  );
+  return <Opener n={p.n} module={p.module} title={p.title} topics={p.topics ?? p.items ?? []} />;
 }
 
 /** Section opener: topics are listed as a declaration block — the deck's CSS-flavoured agenda. */
-export function SectionOpener({
-  n,
-  tone = "ink",
-  module,
-  parent,
-  title,
-  selector,
-  items,
-  icon,
-  track,
-}: {
-  n: number;
-  tone?: Tone;
-  module: string;
-  parent: string;
-  title: string;
-  selector: string;
-  items: string[];
-  icon: ReactNode;
-  track?: number;
+export function SectionOpener(p: {
+  n: number; num?: string; tone?: Tone; module: string; parent?: string; title: string;
+  selector?: string; items?: string[]; topics?: string[]; icon: ReactNode; track?: number;
 }) {
-  const code = `.${selector} {\n${items.map((i) => `  ${i};`).join("\n")}\n}`;
-  return (
-    <Slide tone={tone} module={module} n={n} bare>
-      <div className="absolute left-[150px] top-[250px] z-10 w-[860px]">
-        <div className="flex items-center gap-6">
-          <span className="grid h-[96px] w-[96px] place-items-center rounded-[34px_12px_34px_12px] bg-primary text-white shadow-[0_20px_40px_-16px_var(--primary)]">
-            {icon}
-          </span>
-          <span className="kick opacity-80">{parent}</span>
-        </div>
-        <h1 className="slide-title-lg mt-8" style={{ fontSize: 118 }}>
-          {title}
-        </h1>
-        <div className="mt-8">
-          <Cascade />
-        </div>
-      </div>
-      {track !== undefined && (
-        <div className="absolute bottom-[130px] left-[150px] z-10 flex items-center gap-4">
-          {["Styling", "Spacing", "Size", "Family", "Color"].map((t, i) => (
-            <span
-              key={t}
-              className="mono rounded-full px-6 py-2 text-[24px] font-bold"
-              style={
-                i === track
-                  ? { background: "var(--primary)", color: "#fff" }
-                  : { background: "oklch(1 0 0 / 0.1)", opacity: 0.7 }
-              }
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-      )}
-      <Panel
-        title={`${selector}.css`}
-        className="dk absolute right-[130px] top-[200px] z-10 w-[700px]"
-        style={{ height: 150 + items.length * 66 + 70 }}
-      >
-        <div className="p-8">
-          <Code code={code} size={38} />
-        </div>
-      </Panel>
-    </Slide>
-  );
+  return <Opener n={p.n} module={p.module} title={p.title} topics={p.topics ?? p.items ?? []} />;
 }

@@ -6,7 +6,7 @@ import { opener6, POS, S6 as S } from "./kit6";
 
 const O = "#c8741a";
 const G = "#3b8f5a";
-const V = "#6741d9";
+const V = "#4a78d0";
 
 const posModule = opener6(
   POS,

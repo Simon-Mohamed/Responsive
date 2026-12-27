@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CssDeck } from "@/css-deck/CssDeck";
 import artCss from "../css-deck/art.css?url";
 import deckCss from "../css-deck.css?url";
-import welcomeCss from "../css-deck/welcome.css?url";
 
 // Day 1 uses the CSS course's own stylesheet and fonts, so it is loaded only here.
 export const Route = createFileRoute("/day-1")({
@@ -20,7 +19,6 @@ export const Route = createFileRoute("/day-1")({
     meta: [{ title: "Day 1 — ITI Responsive Web Design Course" }],
     links: [
       { rel: "stylesheet", href: deckCss },
-      { rel: "stylesheet", href: welcomeCss },
       { rel: "stylesheet", href: artCss },
       {
         rel: "stylesheet",
