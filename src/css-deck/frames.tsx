@@ -1,5 +1,6 @@
+import { Cover, GridVsFlex, MediaQuery, Pillars, WrapLab } from "./Editorial";
 import { Lab, type LabConfig } from "./Lab";
-import { Closing, Opening } from "./Story";
+import { Closing } from "./Story";
 import { BATCH7_A } from "./slides/b7-flex-a";
 import { BATCH7_B } from "./slides/b7-flex-b";
 import { BATCH7_C } from "./slides/b7-flex-c";
@@ -127,11 +128,24 @@ for (const [after, config] of labs) {
   });
 }
 
+// Art-directed samples replace these slides in place; title and step count stay the same.
+const art: Record<string, SlideDef["render"]> = {
+  "Responsive design pillars": (_s, n) => <Pillars n={n} />,
+  "Media queries": (_s, n) => <MediaQuery n={n} />,
+  "CSS Grid vs. Flexbox": (_s, n) => <GridVsFlex n={n} />,
+  "Try it: flex-wrap": (_s, n) => <WrapLab n={n} />,
+};
+for (const [title, render] of Object.entries(art)) {
+  const at = lesson.findIndex((s) => s.title === title);
+  if (at < 0) throw new Error(`No slide titled ${title}`);
+  lesson[at] = { title, steps: lesson[at]!.steps, render };
+}
+
 export const SLIDES: SlideDef[] = [
   {
     title: "From structure to style",
     steps: 2,
-    render: (step, n) => <Opening step={step} n={n} />,
+    render: (step, n) => <Cover step={step} n={n} />,
   },
   ...lesson,
   {
