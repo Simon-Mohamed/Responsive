@@ -598,29 +598,47 @@
   height: auto;
 }
 
-/* ===== Semantic diagram colours: muted, one value per background ===== */
+/* ===== Semantic diagram colours: warm neutrals and one red family, per background =====
+   container surface/border, item, highlighted item, secondary item, axes, annotation. */
 .fx.dark {
-  --dg-container: #d8a3a3;
-  --dg-item: #9fbaa4;
-  --dg-active: #efc3a0;
-  --dg-main: #ee9a86;
-  --dg-cross: #8fb9b6;
+  --dg-surface: #271e1f;
+  --dg-border: #b88884;
+  --dg-item: #d9ccc0;
+  --dg-item-border: #f4ebe1;
+  --dg-active: #e5776d;
+  --dg-active-border: #ffc0b6;
+  --dg-secondary: #a9908b;
+  --dg-main: #f09a8f;
+  --dg-cross: #ddcdbb;
+  --dg-note: #bfaea8;
+  --accent: #ee9a86;
 }
 .fx.white {
-  --dg-container: #9b4f58;
-  --dg-item: #4f7159;
-  --dg-active: #a8662f;
-  --dg-main: #b4503c;
-  --dg-cross: #386e6c;
+  --dg-surface: #f2ede7;
+  --dg-border: #a9737a;
+  --dg-item: #d3c6ba;
+  --dg-item-border: #857268;
+  --dg-active: #b4262e;
+  --dg-active-border: #7d141b;
+  --dg-secondary: #d6aaa8;
+  --dg-main: #a4232b;
+  --dg-cross: #6b5a52;
+  --dg-note: #6b5a52;
+  --accent: #b4503c;
 }
 .fx.red {
-  --dg-container: #ffe4dc;
-  --dg-item: #fff4ec;
-  --dg-active: #ffd0ad;
-  --dg-main: #ffd0ad;
-  --dg-cross: #cfe6df;
+  --dg-surface: #8f151d;
+  --dg-border: #f3dfcd;
+  --dg-item: #f7ecdd;
+  --dg-item-border: #fffaf2;
+  --dg-active: #4f0b11;
+  --dg-active-border: #fff3e4;
+  --dg-secondary: #dcc4b0;
+  --dg-main: #fff3e2;
+  --dg-cross: #f0d9c2;
+  --dg-note: #f3e3d3;
+  --accent: #ffd0ad;
 }
-
 .fx.white {
   color: #241a1c;
 }
@@ -647,7 +665,7 @@
 .fx li::before {
   content: counter(t, decimal-leading-zero);
   margin-right: 16px;
-  color: var(--dg-main);
+  color: var(--accent);
 }
 .fx-demo > div {
   position: absolute;
@@ -656,21 +674,21 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 56px;
-  border: 3px solid var(--dg-container);
+  border: 3px solid var(--dg-border);
   border-radius: 22px;
-  background: color-mix(in srgb, var(--dg-container) 10%, transparent);
+  background: var(--dg-surface);
 }
 .fx-demo i {
   width: 18%;
   height: 56%;
   border-radius: 14px;
-  border: 3px solid var(--dg-item);
-  background: color-mix(in srgb, var(--dg-item) 28%, transparent);
+  border: 3px solid var(--dg-item-border);
+  background: var(--dg-item);
   animation: fx-spread 1.1s calc(var(--i) * 0.08s) cubic-bezier(0.3, 0.8, 0.2, 1) both;
 }
 .fx-demo i:nth-child(2) {
-  border-color: var(--dg-active);
-  background: color-mix(in srgb, var(--dg-active) 32%, transparent);
+  border-color: var(--dg-active-border);
+  background: var(--dg-active);
 }
 .fx-demo span {
   position: absolute;
@@ -853,8 +871,8 @@
   cursor: pointer;
 }
 .fx-pick button[aria-pressed="true"] {
-  background: var(--dg-main);
-  border-color: var(--dg-main);
+  background: var(--accent);
+  border-color: var(--accent);
   color: #241a1c;
 }
 .fx.white .fx-pick button[aria-pressed="true"] {
