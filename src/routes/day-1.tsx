@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CssDeck } from "@/css-deck/CssDeck";
 import deckCss from "../css-deck.css?url";
+import editorialCss from "../css-deck/editorial.css?url";
 import extrasCss from "../css-deck/extras.css?url";
 import artCss from "../css-deck/day1-art.css?url";
 
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/day-1")({
   head: () => ({
     meta: [{ title: "Day 1 — ITI Responsive Web Design Course" }],
     links: [
+      { rel: "stylesheet", href: editorialCss },
       { rel: "stylesheet", href: deckCss },
       { rel: "stylesheet", href: extrasCss },
       { rel: "stylesheet", href: artCss },
