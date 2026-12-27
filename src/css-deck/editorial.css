@@ -499,3 +499,302 @@
 .cover > .cover-sub {
   top: 505px;
 }
+
+/* ===== The approved identity on every shared-frame slide ===== */
+.slide-content.edk {
+  --ink: #1d1517;
+  --red: #a4161f;
+  --paper: #f8f3ea;
+  background: var(--paper);
+  color: var(--ink);
+}
+.edk-mark {
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 12;
+  width: 150px;
+  padding: 22px 24px;
+  background: var(--red);
+}
+.edk-folio {
+  position: absolute;
+  left: 140px;
+  right: 140px;
+  bottom: 14px;
+  margin: 0;
+  padding-top: 10px;
+
+  font:
+    500 17px "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.edk-folio b {
+  color: var(--red);
+  margin-right: 24px;
+}
+.edk[data-module="css-grid"] {
+  background-image:
+    linear-gradient(rgb(164 22 31 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(164 22 31 / 0.05) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+.edk[data-module="responsive-design"] {
+  background-image: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 40px);
+  background-size: 100% 12px;
+  background-repeat: no-repeat;
+}
+.edk[data-module="flexbox"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 56px;
+  width: 100px;
+  height: 12px;
+  background: var(--red);
+}
+.edk .slide-title {
+  margin: 0;
+  max-width: 1380px;
+  font-family: "Cairo", sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.edk .cascade {
+  display: block;
+  width: 100%;
+  height: 37px;
+  border-top: 2px solid var(--ink);
+}
+.edk .cascade i {
+  display: none;
+}
+.edk .lead {
+  color: #4a3e41;
+}
+.edk .panel {
+  border-radius: 0;
+  box-shadow: none;
+  border: 2px solid var(--ink);
+}
+.edk .panel.dk,
+.edk .slide-code {
+  background: var(--ink);
+  color: #f8f3ea;
+  border-left: 14px solid var(--red);
+}
+.edk .card,
+.edk .chip:not(.is-on),
+.edk .code {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.opener {
+  position: absolute;
+  inset: 0;
+  counter-reset: t;
+}
+.opener h2,
+.opener ol,
+.opener-num {
+  position: absolute;
+  margin: 0;
+}
+.opener h2 {
+  font:
+    900 132px/1.02 "Cairo",
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.opener ol {
+  list-style: none;
+  padding: 0;
+  font:
+    500 30px "JetBrains Mono",
+    monospace;
+}
+.opener li {
+  counter-increment: t;
+  padding: 16px 0;
+  border-bottom: 2px solid currentColor;
+}
+.opener li::before {
+  content: counter(t, decimal-leading-zero);
+  margin-right: 24px;
+  opacity: 0.6;
+}
+.opener-num {
+  font:
+    900 300px/0.9 "Cairo",
+    sans-serif;
+  letter-spacing: -0.06em;
+}
+.o-module {
+  background: var(--red);
+  color: #fff;
+}
+.o-module h2 {
+  left: 140px;
+  top: 520px;
+  width: 900px;
+  font-size: 170px;
+}
+.o-module .opener-num {
+  left: 130px;
+  top: 130px;
+  color: transparent;
+  -webkit-text-stroke: 3px #fff;
+}
+.o-module ol {
+  right: 140px;
+  top: 220px;
+  width: 620px;
+  font-size: 28px;
+}
+.o-split::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1040px;
+  background: var(--red);
+}
+.o-split h2 {
+  left: 140px;
+  top: 330px;
+  width: 820px;
+  color: #fff;
+}
+.o-split .opener-num {
+  left: 140px;
+  bottom: 130px;
+  font-size: 160px;
+  color: #fff;
+  opacity: 0.4;
+}
+.o-split ol {
+  left: 1140px;
+  right: 140px;
+  top: 240px;
+}
+.o-stack h2 {
+  left: 140px;
+  top: 120px;
+  width: 1300px;
+  font-size: 156px;
+}
+.o-stack .opener-num {
+  right: 130px;
+  top: 190px;
+  color: var(--red);
+}
+.o-stack ol {
+  left: 140px;
+  right: 140px;
+  top: 580px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 80px;
+  border-top: 8px solid var(--red);
+}
+.o-ink::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 520px;
+  background: var(--ink);
+}
+.o-ink h2 {
+  left: 140px;
+  top: 170px;
+  width: 1400px;
+}
+.o-ink .opener-num {
+  right: 140px;
+  top: 190px;
+  font-size: 200px;
+  color: var(--red);
+}
+.o-ink ol {
+  left: 140px;
+  right: 140px;
+  top: 620px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 80px;
+  color: #f8f3ea;
+}
+:is(.o-module, .o-ink) ~ .edk-folio {
+  color: #fff;
+  border-color: #fff;
+}
+:is(.o-module, .o-ink) ~ .edk-folio b {
+  color: #fff;
+}
+
+/* Labs and closing. */
+.edk .lab button,
+.edk .story button {
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  color: var(--ink);
+}
+.edk .lab button[aria-pressed="true"],
+.edk .story button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.edk .lab-row b {
+  color: var(--red);
+}
+.edk .lab-code {
+  background: var(--ink);
+  border-radius: 0;
+  border-left: 14px solid var(--red);
+}
+.edk .lab-stage {
+  border: 4px solid var(--red);
+  border-radius: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 14px,
+    rgb(164 22 31 / 0.07) 14px 16px
+  );
+}
+.edk .lab-stage i {
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+}
+.edk .lab-stage i:nth-child(3n + 1) {
+  background: var(--red);
+}
+.edk .chip {
+  border-color: var(--ink);
+}
+.edk .chip.is-on {
+  background: var(--red);
+  border-color: var(--red);
+  border-radius: 0;
+}
+.edk .page {
+  border: 3px solid var(--ink);
+  border-radius: 0;
+}
+
+/* Editorial scale without moving the layout: the line box keeps its original height. */
+.edk .slide-title {
+  max-width: none;
+}
+.edk .slide-title.is-sm {
+  font-size: 76px;
+  line-height: 60px;
+}

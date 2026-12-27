@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { Cascade, Code, Panel, Slide } from "./kit";
+import { Opener, Cascade, Code, Panel, Slide } from "./kit";
 import type { Tone } from "./kit";
 
 /* Batch 2 additions: purely additive building blocks (Batch 1 files are untouched). */
@@ -356,16 +356,7 @@ export function Tree({
 }
 
 /* ---------------- SectionOpener2: same look as the kit opener, panel sized to fit two-item lists ---------------- */
-export function SectionOpener2({
-  n,
-  tone = "light",
-  module,
-  parent,
-  title,
-  selector,
-  items,
-  icon,
-}: {
+export function SectionOpener2(p: {
   n: number;
   tone?: Tone;
   module: string;
@@ -374,35 +365,9 @@ export function SectionOpener2({
   selector: string;
   items: string[];
   icon: ReactNode;
+  track?: number;
 }) {
-  const code = `.${selector} {\n${items.map((i) => `  ${i};`).join("\n")}\n}`;
-  return (
-    <Slide tone={tone} module={module} n={n} bare>
-      <div className="absolute left-[150px] top-[250px] z-10 w-[860px]">
-        <div className="flex items-center gap-6">
-          <span className="grid h-[96px] w-[96px] place-items-center rounded-[34px_12px_34px_12px] bg-primary text-white shadow-[0_20px_40px_-16px_var(--primary)]">
-            {icon}
-          </span>
-          <span className="kick opacity-80">{parent}</span>
-        </div>
-        <h1 className="slide-title-lg mt-8" style={{ fontSize: 118 }}>
-          {title}
-        </h1>
-        <div className="mt-8">
-          <Cascade />
-        </div>
-      </div>
-      <Panel
-        title={`${selector}.css`}
-        className="dk absolute right-[130px] top-[200px] z-10 w-[700px]"
-        style={{ height: 160 + items.length * 66 + 70 }}
-      >
-        <div className="p-8">
-          <Code code={code} size={38} />
-        </div>
-      </Panel>
-    </Slide>
-  );
+  return <Opener n={p.n} module={p.module} title={p.title} topics={p.items} />;
 }
 
 /** Readable status pill for use inside white cards on dark slides. */

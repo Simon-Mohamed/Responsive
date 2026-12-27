@@ -12,7 +12,7 @@ portrait phones reflow instead.
 ## Day 1
 
 `/day-1` is the CSS course deck, unchanged: slides in `src/css-deck/slides/` and
-`src/css-deck.css` are byte copies from `iti-css-slides` (do not reformat). Order is set in
+`src/css-deck.css` are adapted from `iti-css-slides`; the editorial identity is in `src/css-deck/editorial.css`. Order is set in
 `src/css-deck/frames.tsx`; `?slide=N` counts build steps. The sections below cover Days 2 and 3.
 
 ## Structure

@@ -4,7 +4,13 @@ import logo from "@/assets/logo.png";
 export type Tone = "light" | "red" | "ink";
 export const TOTAL_LABEL = "CSS Course · ITI Menoufia";
 
-/** 1920 × 1080 canvas. The kicker is rendered as a CSS selector: the deck's chrome speaks CSS. */
+const names: Record<string, string> = {
+  flexbox: "Flexbox",
+  "css-grid": "CSS Grid",
+  "responsive-design": "Responsive design",
+};
+
+/** The shared editorial page: cream paper, maroon logo tab, ruled folio. */
 export function Slide({
   tone = "light",
   module,
@@ -19,37 +25,40 @@ export function Slide({
   /** No inset content box: children position themselves on the full canvas. */
   bare?: boolean;
 }) {
-  const cls = tone === "red" ? "slide-red" : tone === "ink" ? "slide-ink" : "";
+  const name = (module && (names[module] ?? module)) || "Day 01";
   return (
-    <div className={`slide-content ${cls}`}>
-      <div className="absolute inset-x-[140px] top-[52px] z-10 flex items-center justify-between">
-        {module ? (
-          <span className="kick">
-            <span className="tk-sel">.{module}</span> <span className="tk-pun">{"{"}</span>
-          </span>
-        ) : (
-          <span />
-        )}
-        {tone === "light" ? (
-          <span className="flex h-[60px] items-center rounded-[14px] bg-primary px-6">
-            <img src={logo} alt="ITI" className="h-[38px]" />
-          </span>
-        ) : (
-          <img src={logo} alt="ITI" className="h-[52px]" />
-        )}
-      </div>
+    <div className="slide-content edk" data-module={module} data-tone={tone}>
+      <span className="edk-mark">
+        <img src={logo} alt="ITI" />
+      </span>
       {bare ? (
         children
       ) : (
         <div className="absolute inset-x-[140px] bottom-[96px] top-[140px]">{children}</div>
       )}
-      <div className="absolute inset-x-[140px] bottom-[38px] flex items-center justify-between font-mono text-[18px] font-semibold tracking-wider opacity-45">
-        <span>{TOTAL_LABEL}</span>
-        <span>
-          <span className="tk-pun">{"}"}</span> {String(n).padStart(3, "0")}
-        </span>
-      </div>
+      <p className="edk-folio">
+        <b>{String(n).padStart(3, "0")}</b>
+        {name}
+      </p>
     </div>
+  );
+}
+
+/** Section transitions: typography only, in three alternating compositions. */
+export function Opener(p: { n: number; module: string; title: string; topics: string[]; num?: string | undefined }) {
+  const variant = p.num ? "o-module" : ["o-split", "o-stack", "o-ink"][p.n % 3];
+  return (
+    <Slide module={p.module} n={p.n} bare>
+      <div className={`opener ${variant}`}>
+        <span className="opener-num">{p.num}</span>
+        <h2>{p.title}</h2>
+        <ol>
+          {p.topics.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ol>
+      </div>
+    </Slide>
   );
 }
 
@@ -498,14 +507,7 @@ export type SlideDef = {
 };
 
 /** Module-level opener (red): huge outlined number, title and a topic stack. */
-export function ModuleOpener({
-  n,
-  num,
-  module,
-  title,
-  topics,
-  icon,
-}: {
+export function ModuleOpener(p: {
   n: number;
   num: string;
   module: string;
@@ -513,56 +515,11 @@ export function ModuleOpener({
   topics: string[];
   icon: ReactNode;
 }) {
-  return (
-    <Slide tone="red" module={module} n={n} bare>
-      <div className="absolute right-[90px] top-[70px] z-0 text-white/95" style={{ opacity: 0.2 }}>
-        <div
-          className="outline-num"
-          style={{ fontSize: 760, color: "transparent", WebkitTextStroke: "5px #fff" }}
-        >
-          {num}
-        </div>
-      </div>
-      <div className="absolute left-[150px] top-[230px] z-10 flex items-center gap-8">
-        <span className="grid h-[132px] w-[132px] place-items-center rounded-[48px_16px_48px_16px] bg-white text-primary shadow-[0_30px_60px_-24px_oklch(0.2_0.1_25/0.6)]">
-          {icon}
-        </span>
-        <span className="kick opacity-90">Module {num}</span>
-      </div>
-      <h1
-        className="slide-title-lg absolute left-[150px] top-[400px] z-10 w-[1200px]"
-        style={{ fontSize: 150 }}
-      >
-        {title}
-      </h1>
-      <div className="absolute left-[150px] top-[760px] z-10 flex flex-wrap gap-x-5 gap-y-4">
-        {topics.map((t, i) => (
-          <span
-            key={t}
-            className="fade-in inline-flex items-center gap-4 rounded-[18px_6px_18px_6px] bg-white/15 px-7 py-4 text-[32px] font-semibold backdrop-blur-sm"
-            style={{ animationDelay: `${i * 0.08}s` }}
-          >
-            <span className="mono text-[24px] opacity-70">{String(i + 1).padStart(2, "0")}</span>
-            {t}
-          </span>
-        ))}
-      </div>
-    </Slide>
-  );
+  return <Opener n={p.n} module={p.module} num={p.num} title={p.title} topics={p.topics} />;
 }
 
 /** Section opener: topics are listed as a declaration block — the deck's CSS-flavoured agenda. */
-export function SectionOpener({
-  n,
-  tone = "light",
-  module,
-  parent,
-  title,
-  selector,
-  items,
-  icon,
-  track,
-}: {
+export function SectionOpener(p: {
   n: number;
   tone?: Tone;
   module: string;
@@ -573,49 +530,5 @@ export function SectionOpener({
   icon: ReactNode;
   track?: number;
 }) {
-  const code = `.${selector} {\n${items.map((i) => `  ${i};`).join("\n")}\n}`;
-  return (
-    <Slide tone={tone} module={module} n={n} bare>
-      <div className="absolute left-[150px] top-[250px] z-10 w-[860px]">
-        <div className="flex items-center gap-6">
-          <span className="grid h-[96px] w-[96px] place-items-center rounded-[34px_12px_34px_12px] bg-primary text-white shadow-[0_20px_40px_-16px_var(--primary)]">
-            {icon}
-          </span>
-          <span className="kick opacity-80">{parent}</span>
-        </div>
-        <h1 className="slide-title-lg mt-8" style={{ fontSize: 118 }}>
-          {title}
-        </h1>
-        <div className="mt-8">
-          <Cascade />
-        </div>
-      </div>
-      {track !== undefined && (
-        <div className="absolute bottom-[130px] left-[150px] z-10 flex items-center gap-4">
-          {["Styling", "Spacing", "Size", "Family", "Color"].map((t, i) => (
-            <span
-              key={t}
-              className="mono rounded-full px-6 py-2 text-[24px] font-bold"
-              style={
-                i === track
-                  ? { background: "var(--primary)", color: "#fff" }
-                  : { background: "oklch(1 0 0 / 0.1)", opacity: 0.7 }
-              }
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-      )}
-      <Panel
-        title={`${selector}.css`}
-        className="dk absolute right-[130px] top-[200px] z-10 w-[700px]"
-        style={{ height: 150 + items.length * 66 + 70 }}
-      >
-        <div className="p-8">
-          <Code code={code} size={38} />
-        </div>
-      </Panel>
-    </Slide>
-  );
+  return <Opener n={p.n} module={p.module} title={p.title} topics={p.items} />;
 }

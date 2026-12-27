@@ -106,12 +106,12 @@ const cssProps = def("CSS properties — layout", (n) => (
         <div
           key={c.t}
           className="panel dk flex flex-col items-center gap-3 !p-8"
-          style={{ border: c.hi ? `4px solid ${FX.red}` : undefined, opacity: c.hi ? 1 : 0.55 }}
+          style={{ border: c.hi ? `4px solid ${FX.red}` : undefined, opacity: c.hi ? 1 : 0.8 }}
         >
           <span className="text-[48px] font-bold" style={{ color: FX.orange }}>
             {c.t}
           </span>
-          <span className="text-[30px] font-bold" style={{ color: "#b197fc" }}>
+          <span className="text-[30px] font-bold" style={{ color: "#c2414b" }}>
             {c.d}
           </span>
           {c.l.map((x) => (
@@ -213,7 +213,7 @@ const displayFlex = def("display: flex", (n) => (
           width: 900,
           padding: 22,
           border: "3px dashed #868e96",
-          color: "#ced4da",
+          color: "#495057",
         }}
       >
         <span className="opacity-70">values:</span>
@@ -507,7 +507,7 @@ const nfVsFlex = def("Normal flow vs flexbox", (n) => (
   >
     <div className="relative mt-4 grid grid-cols-2 gap-16" style={{ width: 1500 }}>
       <div>
-        <div className="text-[40px] font-bold" style={{ color: "#da77f2" }}>
+        <div className="text-[40px] font-bold" style={{ color: "#8c3a56" }}>
           Normal flow
         </div>
         <div className="mb-4 mt-2 text-[24px] opacity-70">
@@ -524,7 +524,7 @@ const nfVsFlex = def("Normal flow vs flexbox", (n) => (
         </div>
       </div>
       <div>
-        <div className="text-[40px] font-bold" style={{ color: "#da77f2" }}>
+        <div className="text-[40px] font-bold" style={{ color: "#8c3a56" }}>
           Flexbox
         </div>
         <div className="mb-4 mt-2 text-[24px] opacity-70">
@@ -629,7 +629,7 @@ const nfCompareAlign = def("Normal flow vs flexbox — text-align", (n) => (
   >
     <div className="relative mt-2 grid grid-cols-2 gap-16" style={{ width: 1500 }}>
       <div>
-        <div className="text-[36px] font-bold" style={{ color: "#da77f2" }}>
+        <div className="text-[36px] font-bold" style={{ color: "#8c3a56" }}>
           Normal flow
         </div>
         <Cap prop="text-align" value="center" size={22} />
@@ -639,7 +639,7 @@ const nfCompareAlign = def("Normal flow vs flexbox — text-align", (n) => (
         <NF w={560} align="center" />
       </div>
       <div>
-        <div className="text-[36px] font-bold" style={{ color: "#da77f2" }}>
+        <div className="text-[36px] font-bold" style={{ color: "#8c3a56" }}>
           Flexbox
         </div>
         <Cap prop="text-align" value="center" size={22} />

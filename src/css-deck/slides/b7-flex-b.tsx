@@ -57,7 +57,7 @@ const containerSize = def("Flex container size", (n) => (
   >
     <div className="relative mt-4 grid grid-cols-2 gap-12" style={{ width: 1500 }}>
       <div className="relative">
-        <div className="text-[36px] font-bold" style={{ color: "#b197fc" }}>
+        <div className="text-[36px] font-bold" style={{ color: "#c2414b" }}>
           General block container
         </div>
         <div className="relative mt-6" style={{ height: 330 }}>
@@ -81,7 +81,7 @@ const containerSize = def("Flex container size", (n) => (
         </div>
       </div>
       <div className="relative">
-        <div className="text-[36px] font-bold" style={{ color: "#b197fc" }}>
+        <div className="text-[36px] font-bold" style={{ color: "#c2414b" }}>
           Container with a set width or height
         </div>
         <div className="relative mt-6" style={{ height: 330 }}>
@@ -220,7 +220,7 @@ const jcShift2 = def("Spacing on the shifted main axis", (n) => (
   <S n={n} title="Spacing on the shifted main axis" lead="">
     <div className="relative grid grid-cols-2 gap-12" style={{ width: 1500, marginTop: -20 }}>
       <div className="relative">
-        <div className="text-[30px] font-bold" style={{ color: "#b197fc" }}>
+        <div className="text-[30px] font-bold" style={{ color: "#c2414b" }}>
           General block container
         </div>
         <FlexDiagram
@@ -245,7 +245,7 @@ const jcShift2 = def("Spacing on the shifted main axis", (n) => (
         </Lab>
       </div>
       <div className="relative">
-        <div className="text-[30px] font-bold" style={{ color: "#b197fc" }}>
+        <div className="text-[30px] font-bold" style={{ color: "#c2414b" }}>
           Container with a set height
         </div>
         <FlexDiagram
@@ -339,7 +339,7 @@ const jcSections = def("justify-content guidance — sections", (n) => (
               Collect feedback at scale, rank ideas, and ship what customers need.
             </div>
           </div>
-          <div style={{ ...itm(), flex: 1, background: "#74c0fc55", borderColor: FX.green }} />
+          <div style={{ ...itm(), flex: 1, background: "#3f526155", borderColor: FX.green }} />
         </div>
       </Browser>
       <Lab x={60} y={470} c={FX.purple}>

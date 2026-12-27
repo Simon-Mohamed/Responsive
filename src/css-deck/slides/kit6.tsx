@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { Cascade, Code, Panel, Slide } from "./kit";
+import { Opener, Cascade, Code, Panel, Slide } from "./kit";
 import type { SlideDef } from "./kit";
 import { Arrow, cont, FX, itm, Lab, S as BaseS } from "./kit5";
 
@@ -298,7 +298,7 @@ export function WrapBox({
 export function Skel({
   w,
   h = 10,
-  c = "#ced4da",
+  c = "#495057",
   style,
 }: {
   w: number | string;
@@ -350,42 +350,13 @@ export function S6({ z = 1.2, children, ...p }: Parameters<typeof BaseS>[0] & { 
 /** Section opener (same look as SectionOpener2) whose panel never falls below its content height. */
 export const opener6 = (
   module: string,
-  parent: string,
+  _parent: string,
   title: string,
-  selector: string,
+  _selector: string,
   items: string[],
-  icon: ReactNode,
+  _icon: ReactNode,
 ): SlideDef => ({
   title,
   steps: 1,
-  render: (_s, n) => {
-    const code = `.${selector} {\n${items.map((i) => `  ${i};`).join("\n")}${items.length ? "\n" : ""}}`;
-    return (
-      <Slide tone="red" module={module} n={n} bare>
-        <div className="absolute left-[150px] top-[250px] z-10 w-[860px]">
-          <div className="flex items-center gap-6">
-            <span className="grid h-[96px] w-[96px] place-items-center rounded-[34px_12px_34px_12px] bg-primary text-white shadow-[0_20px_40px_-16px_var(--primary)]">
-              {icon}
-            </span>
-            <span className="kick opacity-80">{parent}</span>
-          </div>
-          <h1 className="slide-title-lg mt-8" style={{ fontSize: 118 }}>
-            {title}
-          </h1>
-          <div className="mt-8">
-            <Cascade />
-          </div>
-        </div>
-        <Panel
-          title={`${selector}.css`}
-          className="dk absolute right-[130px] top-[200px] z-10 w-[700px]"
-          style={{ height: Math.max(310, 160 + items.length * 66 + 70) }}
-        >
-          <div className="p-8">
-            <Code code={code} size={38} />
-          </div>
-        </Panel>
-      </Slide>
-    );
-  },
+  render: (_s, n) => <Opener n={n} module={module} title={title} topics={items} />,
 });

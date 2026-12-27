@@ -349,13 +349,13 @@ const placeAuto: SlideDef = {
         <div className="flex flex-col gap-4" style={{ width: 620 }}>
           <pre
             className="mono text-[19px] leading-[1.5]"
-            style={{ border: `3px solid ${FX.gray}`, padding: 16, color: "#ced4da" }}
+            style={{ border: `3px solid ${FX.gray}`, padding: 16, color: "#495057" }}
           >
             {`<div class="grid-container">\n${HTML6.join("\n")}\n</div>`}
           </pre>
           <pre
             className="mono text-[19px] leading-[1.5]"
-            style={{ border: `3px solid ${FX.gray}`, padding: 16, color: "#ced4da" }}
+            style={{ border: `3px solid ${FX.gray}`, padding: 16, color: "#495057" }}
           >
             {`.grid-container {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n}`}
           </pre>
@@ -460,7 +460,7 @@ function Pane({ w, nums, cols }: { w: number; nums: number[]; cols: 1 | 2 }) {
             style={{
               height: cols === 2 ? 120 : 100,
               background: img ? "#a5d8ff" : "#d3f9d8",
-              ...hl("#51cf66"),
+              ...hl("#55434a"),
             }}
           >
             {!img && (
@@ -732,7 +732,7 @@ const fernlyPlace: SlideDef = {
                       height: 110,
                       background: "#fff",
                       opacity: 0.9,
-                      border: `4px solid ${["#74c0fc", "#b197fc", "#69db7c"][i % 3]}`,
+                      border: `4px solid ${["#3f5261", "#c2414b", "#55434a"][i % 3]}`,
                     }}
                   />
                 ),

@@ -717,7 +717,7 @@ const hCenter = def("Horizontal centering a container", (n) => (
   <S n={n} title="Horizontal centering a container" lead="">
     <div className="relative grid grid-cols-2 gap-16" style={{ width: 1500, marginTop: -8 }}>
       <div className="relative">
-        <div className="text-[40px] font-bold" style={{ color: "#f783ac" }}>
+        <div className="text-[40px] font-bold" style={{ color: "#8c3a56" }}>
           Box model
         </div>
         <div className="mb-3 text-[22px] opacity-70">
@@ -732,7 +732,7 @@ const hCenter = def("Horizontal centering a container", (n) => (
         </Lab>
       </div>
       <div className="relative">
-        <div className="text-[40px] font-bold" style={{ color: "#f783ac" }}>
+        <div className="text-[40px] font-bold" style={{ color: "#8c3a56" }}>
           Flexbox
         </div>
         <div className="mb-3 text-[22px] opacity-70">
@@ -755,7 +755,7 @@ const hContent = def("Horizontal centering content inside a container", (n) => (
     <div className="relative grid grid-cols-2 gap-16" style={{ width: 1500, marginTop: -8 }}>
       {(["box", "flex"] as const).map((m) => (
         <div key={m} className="relative">
-          <div className="text-[40px] font-bold" style={{ color: "#f783ac" }}>
+          <div className="text-[40px] font-bold" style={{ color: "#8c3a56" }}>
             {m === "box" ? "Box model" : "Flexbox"}
           </div>
           <div className="mb-3 text-[22px] opacity-70">
@@ -780,7 +780,7 @@ const vCenter = def("Vertical centering a container", (n) => (
   <S n={n} title="Vertical centering a container" lead="">
     <div className="relative grid grid-cols-2 gap-16" style={{ width: 1500, marginTop: -8 }}>
       <div>
-        <div className="text-[40px] font-bold" style={{ color: "#f783ac" }}>
+        <div className="text-[40px] font-bold" style={{ color: "#8c3a56" }}>
           Box model
         </div>
         <div className="mb-3 text-[22px] opacity-70">
@@ -792,7 +792,7 @@ const vCenter = def("Vertical centering a container", (n) => (
         </div>
       </div>
       <div>
-        <div className="text-[40px] font-bold" style={{ color: "#f783ac" }}>
+        <div className="text-[40px] font-bold" style={{ color: "#8c3a56" }}>
           Flexbox
         </div>
         <div className="mb-3 text-[22px] opacity-70">
@@ -819,7 +819,7 @@ const vContent = def("Vertical centering content inside a container", (n) => (
     <div className="relative grid grid-cols-2 gap-16" style={{ width: 1500, marginTop: -8 }}>
       {(["box", "flex"] as const).map((m) => (
         <div key={m} className="relative">
-          <div className="text-[40px] font-bold" style={{ color: "#f783ac" }}>
+          <div className="text-[40px] font-bold" style={{ color: "#8c3a56" }}>
             {m === "box" ? "Box model" : "Flexbox"}
           </div>
           <div className="mb-3 text-[22px] opacity-70">
@@ -866,10 +866,10 @@ const cTable = def("Centering guidance", (n) => (
       <thead>
         <tr>
           <th className="border border-[#868e96] p-3" />
-          <th className="border border-[#868e96] p-3 text-[34px]" style={{ color: "#f783ac" }}>
+          <th className="border border-[#868e96] p-3 text-[34px]" style={{ color: "#8c3a56" }}>
             Box model
           </th>
-          <th className="border border-[#868e96] p-3 text-[34px]" style={{ color: "#f783ac" }}>
+          <th className="border border-[#868e96] p-3 text-[34px]" style={{ color: "#8c3a56" }}>
             Flexbox
           </th>
         </tr>
@@ -908,7 +908,7 @@ const cTable = def("Centering guidance", (n) => (
           <tr key={r}>
             <td
               className="border border-[#868e96] p-3 text-[26px] font-bold"
-              style={{ color: "#da77f2", width: 330 }}
+              style={{ color: "#8c3a56", width: 330 }}
             >
               {r}
             </td>
@@ -1074,7 +1074,7 @@ const padBtns = (flex: boolean, vertical: boolean) =>
       >
         <Browser url="teamkind.app" h={520}>
           {flex ? (
-            <div className="mt-8 text-center text-[34px] font-bold" style={{ color: "#7048e8" }}>
+            <div className="mt-8 text-center text-[34px] font-bold" style={{ color: "#a4161f" }}>
               What our customers have said
               <div
                 style={{

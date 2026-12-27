@@ -1615,3 +1615,42 @@ kbd {
 .is-flow .presentation-stage .ls-btnrow {
   gap: 8px;
 }
+
+/* Approved editorial identity for the Day 2 and Day 3 slides. */
+.presentation .slide-content {
+  background: #f8f3ea;
+  color: #1d1517;
+}
+.presentation .slide-content :is(.slide-pattern, .slide-tagline) {
+  display: none;
+}
+.presentation
+  .slide-content
+  :is(
+    .slide-title-lg,
+    .slide-title,
+    .cover-title-soft,
+    .slide-kicker,
+    .slide-footer,
+    .slide-body-lg,
+    .slide-caption,
+    .ls-part-num
+  ) {
+  color: #1d1517;
+  opacity: 1;
+}
+.presentation .slide-content :is(.cover-title-soft, .slide-kicker, .ls-part-num) {
+  color: #a4161f;
+}
+.presentation .slide-content .iti-logo {
+  background: #a4161f;
+  padding: 14px 20px;
+}
+.presentation .slide-content .cover-content::after {
+  content: "";
+  display: block;
+  margin-top: 48px;
+  height: 14px;
+  width: 620px;
+  background: #a4161f;
+}
