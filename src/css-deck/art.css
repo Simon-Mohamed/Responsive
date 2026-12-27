@@ -601,42 +601,42 @@
 /* ===== Semantic diagram colours: warm neutrals and one red family, per background =====
    container surface/border, item, highlighted item, secondary item, axes, annotation. */
 .fx.dark {
-  --dg-surface: #271e1f;
-  --dg-border: #b88884;
-  --dg-item: #d9ccc0;
-  --dg-item-border: #f4ebe1;
-  --dg-active: #e5776d;
-  --dg-active-border: #ffc0b6;
-  --dg-secondary: #a9908b;
-  --dg-main: #f09a8f;
-  --dg-cross: #ddcdbb;
-  --dg-note: #bfaea8;
+  --dg-surface: #231f2b;
+  --dg-border: #8ab4f8;
+  --dg-item: #ffc857;
+  --dg-item-border: #ffe0a3;
+  --dg-active: #ff6f61;
+  --dg-active-border: #ffb4ab;
+  --dg-secondary: #2ec4b6;
+  --dg-main: #ff8a7a;
+  --dg-cross: #5fd3c6;
+  --dg-note: #b9c6e8;
   --accent: #ee9a86;
 }
 .fx.white {
-  --dg-surface: #f2ede7;
-  --dg-border: #a9737a;
-  --dg-item: #d3c6ba;
-  --dg-item-border: #857268;
-  --dg-active: #b4262e;
-  --dg-active-border: #7d141b;
-  --dg-secondary: #d6aaa8;
-  --dg-main: #a4232b;
-  --dg-cross: #6b5a52;
-  --dg-note: #6b5a52;
+  --dg-surface: #eef4ff;
+  --dg-border: #4a72c9;
+  --dg-item: #f5b02e;
+  --dg-item-border: #b97d0a;
+  --dg-active: #e8505b;
+  --dg-active-border: #ad2832;
+  --dg-secondary: #14a395;
+  --dg-main: #c2323c;
+  --dg-cross: #0b746a;
+  --dg-note: #3f5f9e;
   --accent: #b4503c;
 }
 .fx.red {
-  --dg-surface: #8f151d;
-  --dg-border: #f3dfcd;
-  --dg-item: #f7ecdd;
-  --dg-item-border: #fffaf2;
-  --dg-active: #4f0b11;
-  --dg-active-border: #fff3e4;
-  --dg-secondary: #dcc4b0;
-  --dg-main: #fff3e2;
-  --dg-cross: #f0d9c2;
-  --dg-note: #f3e3d3;
+  --dg-surface: #fffaf2;
+  --dg-border: #ffffff;
+  --dg-item: #f5b02e;
+  --dg-item-border: #b97d0a;
+  --dg-active: #e8505b;
+  --dg-active-border: #ad2832;
+  --dg-secondary: #14a395;
+  --dg-main: #ffe08a;
+  --dg-cross: #bdf3ea;
+  --dg-note: #fff1d6;
   --accent: #ffd0ad;
 }
 .fx.white {
@@ -882,4 +882,9 @@
   .fx-pick {
     display: none !important;
   }
+}
+
+.fx-demo i:nth-child(3) {
+  background: var(--dg-secondary);
+  border-color: color-mix(in srgb, var(--dg-secondary) 55%, #fff);
 }
