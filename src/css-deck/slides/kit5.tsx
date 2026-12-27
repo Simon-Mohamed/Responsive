@@ -361,7 +361,7 @@ export function S({
   title,
   lead,
   children,
-  tone = "ink",
+  tone = "light",
   module = MOD,
   size = "md",
 }: {

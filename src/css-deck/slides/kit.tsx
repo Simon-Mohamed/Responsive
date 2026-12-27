@@ -554,7 +554,7 @@ export function ModuleOpener({
 /** Section opener: topics are listed as a declaration block — the deck's CSS-flavoured agenda. */
 export function SectionOpener({
   n,
-  tone = "ink",
+  tone = "light",
   module,
   parent,
   title,

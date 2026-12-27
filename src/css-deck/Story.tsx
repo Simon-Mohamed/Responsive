@@ -22,48 +22,48 @@ function Page({ stage, width }: { stage: number; width?: number }) {
   );
 }
 
-// Real layouts, not pictures: each screen renders the page at its own width, then is scaled down.
-const screens = [
-  { name: "desktop", label: "Desktop", width: 940 },
-  { name: "tablet", label: "Tablet", width: 640 },
-  { name: "phone", label: "Phone", width: 360 },
-];
+// One real page in one window: the buttons change only its width, and the CSS does the rest.
+const viewports = [360, 640, 940];
 
 export function Opening({ step, n }: { step: number; n: number }) {
+  const [width, setWidth] = useState(360);
   return (
-    <Slide tone="ink" n={n} bare>
-      <div className={step ? "hero is-styled" : "hero"}>
-        <div className="hero-bg" aria-hidden="true">
-          <span className="hero-grid" />
-          <span className="hero-light" />
-          <span className="hero-shape one" />
-          <span className="hero-shape two" />
-        </div>
-        <div className="hero-copy">
-          <p className="hero-kicker">ITI Menoufia · Day 01</p>
-          <h1>
-            Responsive
-            <br />
-            Web <em>Design</em>
-          </h1>
-          <p className="hero-sub">
-            One page that adapts to every screen, built with Flexbox, CSS Grid and media queries.
-          </p>
-          <p className="hero-state">
-            <span className={step ? "" : "is-on"}>HTML structure</span>
-            <i>→</i>
-            <span className={step ? "is-on" : ""}>Responsive CSS</span>
-          </p>
-        </div>
-        <div className="hero-devices">
-          {screens.map((d) => (
-            <figure key={d.name} className={`device ${d.name}`}>
-              <div className="screen">
-                <Page stage={step ? 3 : 0} width={d.width} />
-              </div>
-              <figcaption>{d.label}</figcaption>
-            </figure>
+    <Slide tone="red" n={n} bare>
+      <div className="open">
+        <p className="open-top">Information Technology Institute</p>
+        <p className="open-kicker">Instructor-led training · ITI Menoufia</p>
+        <h1>
+          Responsive
+          <br />
+          Web Design
+          <br />
+          <span>Day 01</span>
+        </h1>
+        <p className="open-sub">One page that fits every screen. We start with Flexbox.</p>
+        <div className="open-widths" role="group" aria-label="Preview width">
+          {viewports.map((w) => (
+            <button
+              key={w}
+              aria-pressed={w === width}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => setWidth(w)}
+            >
+              {w}px
+            </button>
           ))}
+        </div>
+        {viewports.map((w) => (
+          <span key={w} className="open-guide" style={{ width: w }} aria-hidden="true" />
+        ))}
+        <div className="open-window" style={{ width: width }}>
+          <div className="open-bar">
+            <i />
+            <i />
+            <i />
+          </div>
+          <div className="open-page">
+            <Page stage={step ? 3 : 0} width={width} />
+          </div>
         </div>
       </div>
     </Slide>

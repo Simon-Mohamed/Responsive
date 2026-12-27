@@ -12,7 +12,7 @@ const opener = (
   selector: string,
   items: string[],
   icon: React.ReactNode,
-  tone: "ink" | "light" = "ink",
+  tone: "ink" | "light" = "light",
 ): SlideDef => ({
   title,
   steps: 1,

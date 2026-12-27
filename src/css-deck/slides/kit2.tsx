@@ -358,7 +358,7 @@ export function Tree({
 /* ---------------- SectionOpener2: same look as the kit opener, panel sized to fit two-item lists ---------------- */
 export function SectionOpener2({
   n,
-  tone = "ink",
+  tone = "light",
   module,
   parent,
   title,
