@@ -10,6 +10,7 @@ import { BATCH9_D1 } from "./slides/b9-d";
 import { BATCH9_E } from "./slides/b9-e";
 import { BATCH9_F } from "./slides/b9-f";
 import type { SlideDef } from "./slides/kit";
+import { samples } from "./Art";
 
 const source = [
   BATCH7_A,
@@ -32,7 +33,7 @@ const welcome = cover(
   "Responsive Web Design Fundamentals: building the foundation for pages that work on any screen.",
 );
 
-export const SLIDES: SlideDef[] = [
+const deck: SlideDef[] = [
   {
     title: "Welcome",
     steps: 1,
@@ -46,6 +47,15 @@ export const SLIDES: SlideDef[] = [
   ...imported.slice(0, 138),
   ...imported.slice(143),
 ];
+
+// Sample compositions replace a slide in place: same title, order and step count.
+const used = new Set<string>();
+export const SLIDES: SlideDef[] = deck.map((slide) => {
+  const art = samples[slide.title];
+  if (!art || used.has(slide.title)) return slide;
+  used.add(slide.title);
+  return { ...slide, render: (_s, n) => art(n) };
+});
 
 /** One entry per build step, as in the CSS course viewer. */
 export const FRAMES = SLIDES.flatMap((slide, index) =>

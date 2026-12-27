@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CssDeck } from "@/css-deck/CssDeck";
+import artCss from "../css-deck/art.css?url";
 import deckCss from "../css-deck.css?url";
 import welcomeCss from "../css-deck/welcome.css?url";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/day-1")({
     links: [
       { rel: "stylesheet", href: deckCss },
       { rel: "stylesheet", href: welcomeCss },
+      { rel: "stylesheet", href: artCss },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@100..900&family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300..800&family=Montserrat:wght@300..800&family=Playfair+Display:wght@400..800&family=Dancing+Script:wght@600;700&family=Bowlby+One&family=DM+Sans:opsz,wght@9..40,100..900&family=JetBrains+Mono:wght@500;600;700&family=Cairo:wght@400;600;700;800;900&display=swap",
