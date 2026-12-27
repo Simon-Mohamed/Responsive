@@ -256,32 +256,56 @@ function Breakpoint({ n }: { n: number }) {
   );
 }
 
+const topics = [
+  "intro-to-flexbox",
+  "normal-flow-vs-flex",
+  "justify-content",
+  "align-items",
+  "gap",
+  "nested-flexbox",
+  "centering",
+  "flex-children",
+];
+const looks = { dark: "ink", white: "light", red: "red" } as const;
+type Look = keyof typeof looks;
+
+/** The Flexbox introduction in three backgrounds, switchable on the slide while we choose one. */
 function Chapter({ n }: { n: number }) {
-  const topics = [
-    "intro-to-flexbox",
-    "normal-flow-vs-flex",
-    "justify-content",
-    "align-items",
-    "gap",
-    "nested-flexbox",
-    "centering",
-    "flex-children",
-  ];
+  const [look, setLook] = useState<Look>("dark");
   return (
-    <Page n={n} module="flexbox" look="chapter">
-      <h2>
-        Flex
-        <br />
-        box
-      </h2>
-      <ol>
-        {topics.map((t, i) => (
-          <li key={t} style={{ "--i": i } as object}>
-            {t};
-          </li>
-        ))}
-      </ol>
-    </Page>
+    <Slide tone={looks[look]} module="flexbox" n={n} bare>
+      <div className={`art fx ${look}`}>
+        <div className="fx-pick" role="group" aria-label="Background">
+          {(Object.keys(looks) as Look[]).map((l) => (
+            <button
+              key={l}
+              aria-pressed={l === look}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => setLook(l)}
+            >
+              {l}
+            </button>
+          ))}
+        </div>
+        <h2>Flexbox</h2>
+        <div className="fx-demo" aria-hidden="true">
+          <span className="fx-main">main axis</span>
+          <span className="fx-cross">cross axis</span>
+          <div>{boxes(3)}</div>
+        </div>
+        <ol>
+          {topics.map((t, i) => (
+            <li key={t} style={{ "--i": i } as object}>
+              {t};
+            </li>
+          ))}
+        </ol>
+        {look === "white" && (
+          <p className="fx-motto">People Develop Countries. Countries Develop People.</p>
+        )}
+        {look === "red" && <img className="fx-band" src="/iti-pattern.png" alt="" />}
+      </div>
+    </Slide>
   );
 }
 
