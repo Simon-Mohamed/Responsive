@@ -331,7 +331,7 @@ function Testimonials({ step }: { step: number }) {
           <div className="mx-auto text-center text-[22px] font-bold">What customers say</div>
           <div className="mt-4 flex justify-around">
             {["1fr", "1fr", "1fr"].map((t, i) => (
-              <span key={i} className="mono text-[18px] font-bold" style={{ color: "#4f8f66" }}>
+              <span key={i} className="mono text-[18px] font-bold" style={{ color: "#14a395" }}>
                 ←{t}→
               </span>
             ))}
@@ -343,7 +343,7 @@ function Testimonials({ step }: { step: number }) {
               gridTemplateRows: "repeat(2, 130px)",
               gap: 0,
               padding: 10,
-              background: "#e8c4c6",
+              background: "#c4d6fb",
               border: `4px solid ${FX.purple}`,
             }}
           >
@@ -351,7 +351,7 @@ function Testimonials({ step }: { step: number }) {
               <div
                 key={nm}
                 className="m-2 p-3"
-                style={{ background: "#dcefe2", border: "3px solid #97cda9", borderRadius: 8 }}
+                style={{ background: "#d3f9d8", border: "3px solid #2ec4b6", borderRadius: 8 }}
               >
                 <div className="text-[16px] font-bold">{nm}</div>
                 <Skel w="90%" h={8} style={{ marginTop: 8 }} />
@@ -435,7 +435,7 @@ function FernlyGrid({ gap = 0, gaps = false }: { gap?: number; gaps?: boolean })
     );
     const img = (
       <div key={`i${r}`} className="grid h-full place-items-center">
-        <Phone c={["#74c0fc", "#e8b9bb", "#aedbbc"][r]!} />
+        <Phone c={["#74c0fc", "#a5bbff", "#5fd3c6"][r]!} />
       </div>
     );
     items.push(r % 2 === 0 ? text : img, r % 2 === 0 ? img : text);
@@ -605,10 +605,10 @@ const gapGuide1: SlideDef = {
                   label: <Feat t="Enhance your product demos with generative AI" c="#74c0fc" />,
                   c: "#ffffff",
                 },
-                { label: <Feat t="Record once, share everywhere" c="#e8b9bb" />, c: "#ffffff" },
+                { label: <Feat t="Record once, share everywhere" c="#a5bbff" />, c: "#ffffff" },
 
                 {
-                  label: <Feat t="Share everywhere to drive adoption" c="#aedbbc" />,
+                  label: <Feat t="Share everywhere to drive adoption" c="#5fd3c6" />,
                   c: "#ffffff",
                 },
                 { label: <Feat t="Analytics for every viewer" c="#ffa94d" />, c: "#ffffff" },
@@ -651,7 +651,7 @@ const gapGuide2: SlideDef = {
                   "Auto-translation",
                   "AI voiceovers",
                 ].map((t, i) => ({
-                  label: <Feat t={t} c={["#74c0fc", "#e8b9bb", "#aedbbc"][i % 3]!} />,
+                  label: <Feat t={t} c={["#74c0fc", "#a5bbff", "#5fd3c6"][i % 3]!} />,
                   c: "#ffffff",
                   style: { border: "none", background: "#fff" },
                 }))}

@@ -459,8 +459,8 @@ function Pane({ w, nums, cols }: { w: number; nums: number[]; cols: 1 | 2 }) {
             className="relative grid place-items-center"
             style={{
               height: cols === 2 ? 120 : 100,
-              background: img ? "#a5d8ff" : "#dcefe2",
-              ...hl("#97cda9"),
+              background: img ? "#a5d8ff" : "#d3f9d8",
+              ...hl("#2ec4b6"),
             }}
           >
             {!img && (
@@ -732,7 +732,7 @@ const fernlyPlace: SlideDef = {
                       height: 110,
                       background: "#fff",
                       opacity: 0.9,
-                      border: `4px solid ${["#74c0fc", "#e8b9bb", "#aedbbc"][i % 3]}`,
+                      border: `4px solid ${["#74c0fc", "#a5bbff", "#5fd3c6"][i % 3]}`,
                     }}
                   />
                 ),
