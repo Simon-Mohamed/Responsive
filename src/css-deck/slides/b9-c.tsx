@@ -460,7 +460,7 @@ function Pane({ w, nums, cols }: { w: number; nums: number[]; cols: 1 | 2 }) {
             style={{
               height: cols === 2 ? 120 : 100,
               background: img ? "#a5d8ff" : "#d3f9d8",
-              ...hl("#2ec4b6"),
+              ...hl("#51cf66"),
             }}
           >
             {!img && (
@@ -591,7 +591,7 @@ const spanGuide: SlideDef = {
                   s: { gridColumn: "3", gridRow: "1 / 3" },
                   t: "Break the script, start delivering extraordinary customer experiences",
                 },
-                { c: "#dcefe2", s: {}, t: "The generative toolkit for customer service leaders" },
+                { c: "#d3f9d8", s: {}, t: "The generative toolkit for customer service leaders" },
                 { c: "#ffe3e3", s: {}, t: "Support for 100+ countries" },
               ].map((x) => (
                 <div
@@ -732,7 +732,7 @@ const fernlyPlace: SlideDef = {
                       height: 110,
                       background: "#fff",
                       opacity: 0.9,
-                      border: `4px solid ${["#74c0fc", "#a5bbff", "#5fd3c6"][i % 3]}`,
+                      border: `4px solid ${["#74c0fc", "#b197fc", "#69db7c"][i % 3]}`,
                     }}
                   />
                 ),

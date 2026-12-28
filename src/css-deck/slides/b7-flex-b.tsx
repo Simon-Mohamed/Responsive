@@ -57,7 +57,7 @@ const containerSize = def("Flex container size", (n) => (
   >
     <div className="relative mt-4 grid grid-cols-2 gap-12" style={{ width: 1500 }}>
       <div className="relative">
-        <div className="text-[36px] font-bold" style={{ color: "#a5bbff" }}>
+        <div className="text-[36px] font-bold" style={{ color: "#b197fc" }}>
           General block container
         </div>
         <div className="relative mt-6" style={{ height: 330 }}>
@@ -81,7 +81,7 @@ const containerSize = def("Flex container size", (n) => (
         </div>
       </div>
       <div className="relative">
-        <div className="text-[36px] font-bold" style={{ color: "#a5bbff" }}>
+        <div className="text-[36px] font-bold" style={{ color: "#b197fc" }}>
           Container with a set width or height
         </div>
         <div className="relative mt-6" style={{ height: 330 }}>
@@ -220,7 +220,7 @@ const jcShift2 = def("Spacing on the shifted main axis", (n) => (
   <S n={n} title="Spacing on the shifted main axis" lead="">
     <div className="relative grid grid-cols-2 gap-12" style={{ width: 1500, marginTop: -20 }}>
       <div className="relative">
-        <div className="text-[30px] font-bold" style={{ color: "#a5bbff" }}>
+        <div className="text-[30px] font-bold" style={{ color: "#b197fc" }}>
           General block container
         </div>
         <FlexDiagram
@@ -245,7 +245,7 @@ const jcShift2 = def("Spacing on the shifted main axis", (n) => (
         </Lab>
       </div>
       <div className="relative">
-        <div className="text-[30px] font-bold" style={{ color: "#a5bbff" }}>
+        <div className="text-[30px] font-bold" style={{ color: "#b197fc" }}>
           Container with a set height
         </div>
         <FlexDiagram
@@ -410,7 +410,7 @@ const jcSimple = def("justify-content guidance — simple components", (n) => (
         <div className="mt-20 flex justify-center">
           <div style={{ ...cont(), display: "flex", gap: 14, padding: 12, alignItems: "center" }}>
             <div
-              style={{ ...itm(), width: 90, height: 90, borderRadius: 18, background: "#5b86e0aa" }}
+              style={{ ...itm(), width: 90, height: 90, borderRadius: 18, background: "#7950f2aa" }}
             />
             <div style={{ ...itm(), fontSize: 72, fontWeight: 800, padding: "0 24px" }}>
               Projects
