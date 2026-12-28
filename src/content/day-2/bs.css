@@ -1,0 +1,208 @@
+/* Day 2 (Bootstrap) teaching layouts, on the existing ITI slide system. */
+.bs-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  gap: 32px;
+  height: 100%;
+  min-height: 0;
+}
+.bs-left,
+.bs-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+}
+.bs-code {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin: 0;
+  padding: 24px 28px;
+  border-radius: 40px 16px 16px 16px;
+  border-left: 10px solid var(--primary);
+  background: var(--ink);
+  color: var(--ink-foreground, #f5f0ef);
+  font: 500 20px/1.55 var(--font-mono);
+  white-space: pre-wrap;
+}
+.bs-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+  font-size: 20px;
+}
+.bs-notes div {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.bs-notes dt {
+  font: 700 18px var(--font-mono);
+  color: var(--primary);
+}
+.bs-notes dd {
+  margin: 0;
+}
+.bs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bs-bar .ls-btn {
+  min-height: 0;
+  padding: 7px 16px;
+  font-size: 18px;
+  border-width: 2px;
+}
+.bs-bar .ls-btn[aria-pressed="true"] {
+  background: var(--primary);
+  color: #fff;
+}
+.bs-preview {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: #fff;
+}
+.bs-preview iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  transform-origin: 0 0;
+  background: #fff;
+}
+.bs-lead {
+  margin: 0 0 28px;
+  font-size: 32px;
+  max-width: 70ch;
+}
+.bs-foot {
+  margin: 28px 0 0;
+  font: 700 28px var(--font-display);
+  color: var(--primary);
+}
+.bs-scroll {
+  overflow-x: auto;
+}
+.bs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 24px;
+}
+.bs-table th,
+.bs-table td {
+  text-align: left;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.bs-table th {
+  font-family: var(--font-display);
+  color: var(--primary);
+  border-bottom: 4px solid var(--primary);
+}
+.bs-table td:first-child {
+  font-weight: 700;
+}
+.bs-flow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bs-flow li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 30px 24px;
+  border-top: 10px solid var(--primary);
+  background: var(--card);
+  box-shadow: var(--shadow-card, 0 20px 40px -30px #0006);
+  border-radius: 0 0 16px 16px;
+  animation: bs-rise 0.45s both;
+}
+.bs-flow li:nth-child(even) {
+  border-top-color: var(--ink);
+  transform: translateY(28px);
+}
+.bs-flow b {
+  font: 800 28px var(--font-display);
+}
+.bs-flow span {
+  font-size: 22px;
+  line-height: 1.45;
+}
+.bs-flow.has-arrows li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -26px;
+  top: 40%;
+  color: var(--primary);
+  font-size: 28px;
+}
+@keyframes bs-rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+.is-flow .presentation-stage .bs-lab {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+}
+.is-flow .presentation-stage .bs-code {
+  max-height: 300px;
+  font-size: 13px;
+  padding: 16px;
+  border-radius: 20px 10px 10px;
+}
+.is-flow .presentation-stage .bs-preview {
+  height: 380px;
+  flex: none;
+}
+.is-flow .presentation-stage .bs-lead {
+  font-size: 18px;
+}
+.is-flow .presentation-stage .bs-flow {
+  grid-auto-flow: row;
+  gap: 12px;
+}
+.is-flow .presentation-stage .bs-flow li {
+  transform: none;
+  padding: 16px;
+}
+.is-flow .presentation-stage .bs-flow li::after {
+  display: none;
+}
+.is-flow .presentation-stage .bs-flow :is(b, span),
+.is-flow .presentation-stage :is(.bs-table, .bs-notes, .bs-foot) {
+  font-size: 15px;
+}
+.is-flow .presentation-stage .bs-table th,
+.is-flow .presentation-stage .bs-table td {
+  padding: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bs-flow li {
+    animation: none;
+  }
+}
+.bs-code.is-long {
+  font-size: 17px;
+  line-height: 1.45;
+  padding-block: 18px;
+}
+.is-flow .presentation-stage .bs-code.is-long {
+  font-size: 12px;
+}
