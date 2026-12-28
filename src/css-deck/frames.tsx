@@ -37,12 +37,44 @@ const deck: SlideDef[] = [
 
 // Sample compositions replace a slide in place: same title, order and step count.
 const used = new Set<string>();
-export const SLIDES: SlideDef[] = deck.map((slide) => {
+const SLIDES_ALL: SlideDef[] = deck.map((slide) => {
   const art = samples[slide.title];
   if (!art || used.has(slide.title)) return slide;
   used.add(slide.title);
   return { ...slide, render: (_s, n) => art(n) };
 });
+
+/**
+ * Frame numbers (as shown in the bottom bar before hiding) of slides kept in the source
+ * but left out of the presentation. A slide with several build steps is hidden whole.
+ */
+const HIDDEN_FRAMES = new Set([
+  2,
+  3,
+  8,
+  20,
+  35,
+  37,
+  38,
+  46,
+  47,
+  48,
+  49,
+  62,
+  ...Array.from({ length: 20 }, (_, i) => 66 + i),
+]);
+
+const allFrames = SLIDES_ALL.flatMap((slide, index) =>
+  Array.from({ length: slide.steps }, (_, step) => ({ slide: index, step })),
+);
+const hiddenSlides = new Set(
+  allFrames.flatMap((f, i) => (HIDDEN_FRAMES.has(i + 1) ? [f.slide] : [])),
+);
+const visible = SLIDES_ALL.map((slide, index) => ({ slide, index })).filter(
+  ({ index }) => !hiddenSlides.has(index),
+);
+
+export const SLIDES: SlideDef[] = visible.map((v) => v.slide);
 
 /** One entry per build step, as in the CSS course viewer. */
 export const FRAMES = SLIDES.flatMap((slide, index) =>
