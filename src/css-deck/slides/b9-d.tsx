@@ -130,7 +130,6 @@ const respIntroOpener = opener6(
   "intro-to-responsive",
   ["responsive-design", "media-queries", "relative-units", "fluid-layouts"],
   <Smartphone size={50} />,
-  "red",
 );
 
 /* ---------- 57. desktop only ---------- */

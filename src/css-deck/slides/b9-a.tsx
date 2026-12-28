@@ -289,7 +289,6 @@ const gridModule = opener6(
   "css-grid",
   ["intro-to-css-grid", "grid-columns-and-rows", "grid-gap", "grid-alignment", "grid-items"],
   <LayoutGrid size={50} />,
-  "red",
 );
 const gridIntroOpener = opener6(
   GRID,
