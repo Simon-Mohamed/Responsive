@@ -4,12 +4,12 @@ import type { SlideDef } from "./kit";
 
 /* ---------- Flexbox deck primitives (Batch 7, additive) ---------- */
 export const FX = {
-  purple: "#9775fa",
-  green: "#51cf66",
-  orange: "#ff922b",
-  red: "#ff6b6b",
-  blue: "#4dabf7",
-  yellow: "#fcc419",
+  purple: "#e1a6a9",
+  green: "#97cda9",
+  orange: "#f0b788",
+  red: "#eb827b",
+  blue: "#85c7d7",
+  yellow: "#e9d38f",
   gray: "#868e96",
 };
 const ITEM_COLORS = [FX.orange, FX.green, FX.blue, FX.yellow];

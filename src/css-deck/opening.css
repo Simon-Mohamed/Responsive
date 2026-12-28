@@ -1,0 +1,268 @@
+/* Slide 1 — page that resizes through breakpoints */
+.wl-day {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 64px;
+  line-height: 1;
+  padding: 10px 28px 12px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--primary);
+}
+.wl-stage {
+  position: absolute;
+  right: 150px;
+  top: 150px;
+  width: 780px;
+  height: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+}
+.wl-label {
+  position: relative;
+  width: 100%;
+  height: 40px;
+  margin-bottom: 14px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: 0.06em;
+  color: #fff;
+}
+.wl-label span {
+  position: absolute;
+  right: 0;
+  opacity: 0;
+  animation: wl-label 12s infinite;
+}
+.wl-label span:nth-child(1) {
+  animation-delay: 0s;
+}
+.wl-label span:nth-child(2) {
+  animation-delay: 4s;
+}
+.wl-label span:nth-child(3) {
+  animation-delay: 8s;
+}
+@keyframes wl-label {
+  0%,
+  28% {
+    opacity: 1;
+  }
+  33%,
+  100% {
+    opacity: 0;
+  }
+}
+.wl-win {
+  width: 780px;
+  height: 600px;
+  background: oklch(0.985 0.003 40);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px -30px oklch(0.2 0.1 25 / 0.7);
+  animation: wl-size 12s infinite cubic-bezier(0.65, 0, 0.25, 1);
+}
+.wl-bar {
+  height: 44px;
+  background: oklch(0.2 0.008 20);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+}
+.wl-bar i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0.9;
+}
+.wl-page {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  color: oklch(0.2 0.008 20);
+}
+.wl-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.wl-nav b {
+  width: 70px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--primary);
+  margin-right: auto;
+}
+.wl-nav span {
+  width: 54px;
+  height: 10px;
+  border-radius: 5px;
+  background: oklch(0.8 0.01 30);
+}
+.wl-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.wl-h {
+  height: 26px;
+  width: 70%;
+  border-radius: 7px;
+  background: oklch(0.22 0.01 20);
+}
+.wl-h.is-short {
+  width: 45%;
+}
+.wl-btn {
+  width: 120px;
+  height: 36px;
+  border-radius: 10px;
+  background: oklch(0.72 0.14 28);
+  margin-top: 6px;
+}
+.wl-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.wl-cards div {
+  flex: 1 1 150px;
+  height: 118px;
+  border-radius: 14px;
+  background: oklch(0.9 0.05 65);
+}
+.wl-cards div:nth-child(2n) {
+  background: oklch(0.88 0.05 155);
+}
+@keyframes wl-size {
+  0%,
+  28% {
+    width: 780px;
+  }
+  38%,
+  61% {
+    width: 520px;
+  }
+  71%,
+  95% {
+    width: 300px;
+  }
+  100% {
+    width: 780px;
+  }
+}
+
+/* Slide 2 — roadmap */
+.rm-track {
+  position: absolute;
+  left: 150px;
+  right: 150px;
+  top: 395px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+.rm-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--primary),
+    color-mix(in oklab, var(--primary) 20%, transparent)
+  );
+  transform-origin: left;
+  animation: rm-line 1.8s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.rm-stop {
+  position: relative;
+  animation: rm-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.rm-node {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  border-radius: 30px 10px 30px 10px;
+  background: var(--primary);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 42px;
+  box-shadow: 0 20px 40px -16px var(--primary);
+  animation: rm-pop 0.6s cubic-bezier(0.3, 1.4, 0.4, 1) both;
+}
+.rm-stop h2 {
+  margin-top: 26px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 54px;
+  line-height: 1.05;
+}
+.rm-sel {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 26px;
+  color: oklch(0.78 0.14 35);
+}
+.rm-stop ul {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.rm-stop li {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 22px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 2px solid oklch(1 0 0 / 0.16);
+  color: oklch(0.88 0.01 30);
+}
+@keyframes rm-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes rm-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes rm-pop {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wl-win {
+    animation: none;
+  }
+  .wl-label span:nth-child(1) {
+    animation: none;
+    opacity: 1;
+  }
+  .rm-line,
+  .rm-stop,
+  .rm-node {
+    animation: none;
+  }
+}

@@ -355,13 +355,14 @@ export const opener6 = (
   selector: string,
   items: string[],
   icon: ReactNode,
+  tone: "ink" | "red" = "ink",
 ): SlideDef => ({
   title,
   steps: 1,
   render: (_s, n) => {
     const code = `.${selector} {\n${items.map((i) => `  ${i};`).join("\n")}${items.length ? "\n" : ""}}`;
     return (
-      <Slide tone="ink" module={module} n={n} bare>
+      <Slide tone={tone} module={module} n={n} bare>
         <div className="absolute left-[150px] top-[250px] z-10 w-[860px]">
           <div className="flex items-center gap-6">
             <span className="grid h-[96px] w-[96px] place-items-center rounded-[34px_12px_34px_12px] bg-primary text-white shadow-[0_20px_40px_-16px_var(--primary)]">

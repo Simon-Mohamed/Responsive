@@ -908,7 +908,7 @@ const cTable = def("Centering guidance", (n) => (
           <tr key={r}>
             <td
               className="border border-[#868e96] p-3 text-[26px] font-bold"
-              style={{ color: "#da77f2", width: 330 }}
+              style={{ color: "#e1a6a9", width: 330 }}
             >
               {r}
             </td>
@@ -1074,7 +1074,7 @@ const padBtns = (flex: boolean, vertical: boolean) =>
       >
         <Browser url="teamkind.app" h={520}>
           {flex ? (
-            <div className="mt-8 text-center text-[34px] font-bold" style={{ color: "#7048e8" }}>
+            <div className="mt-8 text-center text-[34px] font-bold" style={{ color: "#b9777c" }}>
               What our customers have said
               <div
                 style={{

@@ -289,6 +289,7 @@ const gridModule = opener6(
   "css-grid",
   ["intro-to-css-grid", "grid-columns-and-rows", "grid-gap", "grid-alignment", "grid-items"],
   <LayoutGrid size={50} />,
+  "red",
 );
 const gridIntroOpener = opener6(
   GRID,
@@ -328,7 +329,7 @@ const whatIsGrid: SlideDef = {
               ["#fff9db", "Visualize your schedule", 3],
               ["#f1f3f5", "See every project at a glance", 0],
               ["#e6fcf5", "Forecast your income", 4],
-              ["#f8f0fc", "Track what is overdue", 2],
+              ["#f8eeee", "Track what is overdue", 2],
             ].map(([bg, t, k], i) => (
               <div
                 key={i}
@@ -345,7 +346,7 @@ const whatIsGrid: SlideDef = {
                       style={{
                         width: 34,
                         height: 30 + ((j * 37 + i * 23) % 90),
-                        background: ["#4c6ef5", "#51cf66", "#ff922b", "#9775fa"][(j + i) % 4],
+                        background: ["#4c6ef5", "#97cda9", "#f0b788", "#e1a6a9"][(j + i) % 4],
                         borderRadius: 4,
                       }}
                     />
@@ -612,7 +613,7 @@ const guide1: SlideDef = {
               </div>
               {[
                 ["#ffd8a8", "1 / 3"],
-                ["#b2f2bb", "1 / 2"],
+                ["#cfe6d6", "1 / 2"],
               ].map(([c, r], i) => (
                 <Tile
                   key={i}
@@ -623,11 +624,11 @@ const guide1: SlideDef = {
               {[
                 "#ffc9c9",
                 "#a5d8ff",
-                "#d0bfff",
+                "#e8c4c6",
                 "#c3fae8",
                 "#ffec99",
                 "#ffd8a8",
-                "#b2f2bb",
+                "#cfe6d6",
                 "#eebefa",
               ].map((c, i) => (
                 <Tile key={i} c={c} style={{ ...hl(), gridRow: i < 4 ? "3" : "4" }} />
@@ -695,7 +696,7 @@ const guide2: SlideDef = {
                     style={{
                       width: 6,
                       height: 14 + ((i * 41) % 90),
-                      background: "#7048e8",
+                      background: "#b9777c",
                       borderRadius: 3,
                     }}
                   />
@@ -716,7 +717,7 @@ const Step123 = ({ t, k }: { t: string; k: number }) => (
   >
     <span
       className="grid place-items-center rounded-2xl text-[40px]"
-      style={{ width: 90, height: 90, background: ["#dbe4ff", "#e5dbff", "#d3f9d8"][k] }}
+      style={{ width: 90, height: 90, background: ["#dbe4ff", "#f3dcdd", "#dcefe2"][k] }}
     >
       {["⬆", "⚙", "⬇"][k]}
     </span>
