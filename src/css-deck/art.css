@@ -997,15 +997,18 @@
 }
 .screen i {
   border-radius: 8px;
-  background: #2ec4b6;
+  background: #f0b788;
   animation: rise 0.5s calc(var(--i) * 0.25s + 0.4s) both;
 }
 .screen i:first-child {
   grid-column: 1 / -1;
-  background: #52b6f2;
+  background: linear-gradient(90deg, #e1a6a9, #c98a8f);
 }
 .screen i:nth-child(3n) {
-  background: #ff7a6b;
+  background: #97cda9;
+}
+.screen i:nth-child(3n + 4) {
+  background: #cdb6e0;
 }
 .opening > .s1 {
   left: 990px;

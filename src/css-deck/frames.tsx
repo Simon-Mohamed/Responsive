@@ -62,6 +62,8 @@ const HIDDEN_FRAMES = new Set([
   49,
   62,
   ...Array.from({ length: 20 }, (_, i) => 66 + i),
+  // "CSS & physical pixels" through "Pixels in dev tools vs. devices (automatic)"
+  ...Array.from({ length: 9 }, (_, i) => 166 + i),
 ]);
 
 const allFrames = SLIDES_ALL.flatMap((slide, index) =>

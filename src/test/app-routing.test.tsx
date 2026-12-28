@@ -16,7 +16,7 @@ describe("course", () => {
   });
 
   it("keeps every Day 1 slide and build step", () => {
-    expect(SLIDES).toHaveLength(136);
-    expect(FRAMES).toHaveLength(142);
+    expect(SLIDES).toHaveLength(127);
+    expect(FRAMES).toHaveLength(133);
   });
 });
