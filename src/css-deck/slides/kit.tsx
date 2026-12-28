@@ -11,6 +11,7 @@ export function Slide({
   n,
   children,
   bare = false,
+  footer = true,
 }: {
   tone?: Tone;
   module?: string | undefined;
@@ -18,6 +19,8 @@ export function Slide({
   children: ReactNode;
   /** No inset content box: children position themselves on the full canvas. */
   bare?: boolean;
+  /** Set false when the slide draws its own bottom edge (the welcome pattern strip). */
+  footer?: boolean;
 }) {
   const cls = tone === "red" ? "slide-red" : tone === "ink" ? "slide-ink" : "";
   return (
@@ -43,7 +46,7 @@ export function Slide({
       ) : (
         <div className="absolute inset-x-[140px] bottom-[96px] top-[140px]">{children}</div>
       )}
-      <div className="absolute inset-x-[140px] bottom-[38px] flex items-center justify-between font-mono text-[18px] font-semibold tracking-wider opacity-45">
+      <div hidden={!footer} className="absolute inset-x-[140px] bottom-[38px] flex items-center justify-between font-mono text-[18px] font-semibold tracking-wider opacity-45">
         <span>{TOTAL_LABEL}</span>
         <span>
           <span className="tk-pun">{"}"}</span> {String(n).padStart(3, "0")}

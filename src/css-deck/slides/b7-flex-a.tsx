@@ -5,6 +5,7 @@ import { CodeX, SectionOpener2 } from "./kit2";
 import { Browser, Cap, cont, def, FlexDiagram, FX, itm, Lab, MOD, S } from "./kit5";
 import { Arrow } from "./kit5";
 import { Hero, Nav } from "./b7-mocks";
+import { FlexIntro } from "../FlexIntro";
 
 const opener = (
   key: string,
@@ -12,7 +13,7 @@ const opener = (
   selector: string,
   items: string[],
   icon: React.ReactNode,
-  tone: "ink" | "light" = "ink",
+  tone: "ink" | "light" | "red" = "ink",
 ): SlideDef => ({
   title,
   steps: 1,
@@ -78,16 +79,14 @@ const flexOpener = opener(
     "flex-children",
   ],
   <Layers size={50} />,
+  "red",
 );
 
-const introOpener = opener(
-  "flexbox",
-  "Introduction to Flexbox",
-  "intro-to-flexbox",
-  ["what-is-flexbox", "flex-container-items", "main-cross-axis", "flex-direction"],
-  <Rows3 size={50} />,
-  "light",
-);
+const introOpener: SlideDef = {
+  title: "Introduction to Flexbox",
+  steps: 1,
+  render: (_s, n) => <FlexIntro tone="light" n={n} />,
+};
 
 /* 372 */
 const cssProps = def("CSS properties — layout", (n) => (

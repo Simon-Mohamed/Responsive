@@ -369,7 +369,7 @@ export function Say({ kind = "soft", children }: { kind?: "soft" | "good"; child
     <span
       className="mono w-fit rounded-full px-5 py-2 text-[24px] font-bold"
       style={{
-        background: kind === "good" ? "#d3f9d8" : "#ffe3e3",
+        background: kind === "good" ? "#dcefe2" : "#ffe3e3",
         color: kind === "good" ? "#1b6b2f" : "#a61e1e",
       }}
     >

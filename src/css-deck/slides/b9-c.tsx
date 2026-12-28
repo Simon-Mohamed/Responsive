@@ -591,7 +591,7 @@ const spanGuide: SlideDef = {
                   s: { gridColumn: "3", gridRow: "1 / 3" },
                   t: "Break the script, start delivering extraordinary customer experiences",
                 },
-                { c: "#d3f9d8", s: {}, t: "The generative toolkit for customer service leaders" },
+                { c: "#dcefe2", s: {}, t: "The generative toolkit for customer service leaders" },
                 { c: "#ffe3e3", s: {}, t: "Support for 100+ countries" },
               ].map((x) => (
                 <div

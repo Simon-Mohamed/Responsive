@@ -289,6 +289,7 @@ const gridModule = opener6(
   "css-grid",
   ["intro-to-css-grid", "grid-columns-and-rows", "grid-gap", "grid-alignment", "grid-items"],
   <LayoutGrid size={50} />,
+  "red",
 );
 const gridIntroOpener = opener6(
   GRID,
@@ -612,7 +613,7 @@ const guide1: SlideDef = {
               </div>
               {[
                 ["#ffd8a8", "1 / 3"],
-                ["#b2f2bb", "1 / 2"],
+                ["#cfe6d6", "1 / 2"],
               ].map(([c, r], i) => (
                 <Tile
                   key={i}
@@ -627,7 +628,7 @@ const guide1: SlideDef = {
                 "#c3fae8",
                 "#ffec99",
                 "#ffd8a8",
-                "#b2f2bb",
+                "#cfe6d6",
                 "#eebefa",
               ].map((c, i) => (
                 <Tile key={i} c={c} style={{ ...hl(), gridRow: i < 4 ? "3" : "4" }} />
