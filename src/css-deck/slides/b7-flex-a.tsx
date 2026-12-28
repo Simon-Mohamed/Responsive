@@ -5,7 +5,6 @@ import { CodeX, SectionOpener2 } from "./kit2";
 import { Browser, Cap, cont, def, FlexDiagram, FX, itm, Lab, MOD, S } from "./kit5";
 import { Arrow } from "./kit5";
 import { Hero, Nav } from "./b7-mocks";
-import { FlexIntro } from "../FlexIntro";
 
 const opener = (
   key: string,
@@ -13,7 +12,7 @@ const opener = (
   selector: string,
   items: string[],
   icon: React.ReactNode,
-  tone: "ink" | "light" | "red" = "ink",
+  tone: "ink" | "light" = "ink",
 ): SlideDef => ({
   title,
   steps: 1,
@@ -79,14 +78,16 @@ const flexOpener = opener(
     "flex-children",
   ],
   <Layers size={50} />,
-  "red",
 );
 
-const introOpener: SlideDef = {
-  title: "Introduction to Flexbox",
-  steps: 1,
-  render: (_s, n) => <FlexIntro tone="light" n={n} />,
-};
+const introOpener = opener(
+  "flexbox",
+  "Introduction to Flexbox",
+  "intro-to-flexbox",
+  ["what-is-flexbox", "flex-container-items", "main-cross-axis", "flex-direction"],
+  <Rows3 size={50} />,
+  "light",
+);
 
 /* 372 */
 const cssProps = def("CSS properties — layout", (n) => (
@@ -110,7 +111,7 @@ const cssProps = def("CSS properties — layout", (n) => (
           <span className="text-[48px] font-bold" style={{ color: FX.orange }}>
             {c.t}
           </span>
-          <span className="text-[30px] font-bold" style={{ color: "#a5bbff" }}>
+          <span className="text-[30px] font-bold" style={{ color: "#b197fc" }}>
             {c.d}
           </span>
           {c.l.map((x) => (
@@ -506,7 +507,7 @@ const nfVsFlex = def("Normal flow vs flexbox", (n) => (
   >
     <div className="relative mt-4 grid grid-cols-2 gap-16" style={{ width: 1500 }}>
       <div>
-        <div className="text-[40px] font-bold" style={{ color: "#f57aa5" }}>
+        <div className="text-[40px] font-bold" style={{ color: "#da77f2" }}>
           Normal flow
         </div>
         <div className="mb-4 mt-2 text-[24px] opacity-70">
@@ -523,7 +524,7 @@ const nfVsFlex = def("Normal flow vs flexbox", (n) => (
         </div>
       </div>
       <div>
-        <div className="text-[40px] font-bold" style={{ color: "#f57aa5" }}>
+        <div className="text-[40px] font-bold" style={{ color: "#da77f2" }}>
           Flexbox
         </div>
         <div className="mb-4 mt-2 text-[24px] opacity-70">
@@ -628,7 +629,7 @@ const nfCompareAlign = def("Normal flow vs flexbox — text-align", (n) => (
   >
     <div className="relative mt-2 grid grid-cols-2 gap-16" style={{ width: 1500 }}>
       <div>
-        <div className="text-[36px] font-bold" style={{ color: "#f57aa5" }}>
+        <div className="text-[36px] font-bold" style={{ color: "#da77f2" }}>
           Normal flow
         </div>
         <Cap prop="text-align" value="center" size={22} />
@@ -638,7 +639,7 @@ const nfCompareAlign = def("Normal flow vs flexbox — text-align", (n) => (
         <NF w={560} align="center" />
       </div>
       <div>
-        <div className="text-[36px] font-bold" style={{ color: "#f57aa5" }}>
+        <div className="text-[36px] font-bold" style={{ color: "#da77f2" }}>
           Flexbox
         </div>
         <Cap prop="text-align" value="center" size={22} />

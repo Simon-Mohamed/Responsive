@@ -6,7 +6,7 @@ import { CodeX } from "./kit2";
 import { Arrow, Browser, Btn, Dbl, FX, Lab } from "./kit5";
 import { opener6, RESP, S6 as S, Skel } from "./kit6";
 
-const P = "#dbe6fd"; // device screen tint
+const P = "#e5dbff"; // device screen tint
 /* ---------- device drawings (pure CSS) ---------- */
 function Phone({
   w = 70,
@@ -28,7 +28,7 @@ function Phone({
         width: w,
         height: h,
         borderRadius: Math.max(10, w * 0.16),
-        background: "#4a78d0",
+        background: "#7048e8",
         padding: Math.max(4, w * 0.06),
         boxSizing: "border-box",
         ...style,
@@ -36,7 +36,7 @@ function Phone({
     >
       <div
         className="relative h-full w-full"
-        style={{ background: "#eef4ff", borderRadius: Math.max(6, w * 0.1) }}
+        style={{ background: "#f8f0fc", borderRadius: Math.max(6, w * 0.1) }}
       >
         <i
           className="absolute left-1/2 -translate-x-1/2"
@@ -44,7 +44,7 @@ function Phone({
             top: 0,
             width: w * 0.36,
             height: h * 0.035,
-            background: "#4a78d0",
+            background: "#7048e8",
             borderRadius: "0 0 8px 8px",
           }}
         />
@@ -65,16 +65,16 @@ function Monitor({ w = 260, h = 170 }: { w?: number; h?: number }) {
         style={{
           width: w,
           height: h,
-          background: "#4a78d0",
+          background: "#7048e8",
           borderRadius: 12,
           padding: 8,
           boxSizing: "border-box",
         }}
       >
-        <div className="h-full w-full" style={{ background: "#eef4ff", borderRadius: 4 }} />
+        <div className="h-full w-full" style={{ background: "#f8f0fc", borderRadius: 4 }} />
       </div>
-      <i style={{ width: w * 0.12, height: h * 0.14, background: "#4a78d0" }} />
-      <i style={{ width: w * 0.34, height: 10, background: "#4a78d0", borderRadius: 4 }} />
+      <i style={{ width: w * 0.12, height: h * 0.14, background: "#7048e8" }} />
+      <i style={{ width: w * 0.34, height: 10, background: "#7048e8", borderRadius: 4 }} />
     </div>
   );
 }
@@ -85,15 +85,15 @@ function Laptop({ w = 200, h = 130 }: { w?: number; h?: number }) {
         style={{
           width: w * 0.86,
           height: h,
-          background: "#4a78d0",
+          background: "#7048e8",
           borderRadius: "10px 10px 0 0",
           padding: 7,
           boxSizing: "border-box",
         }}
       >
-        <div className="h-full w-full" style={{ background: "#eef4ff" }} />
+        <div className="h-full w-full" style={{ background: "#f8f0fc" }} />
       </div>
-      <i style={{ width: w, height: 12, background: "#4a78d0", borderRadius: "0 0 14px 14px" }} />
+      <i style={{ width: w, height: 12, background: "#7048e8", borderRadius: "0 0 14px 14px" }} />
     </div>
   );
 }
@@ -103,13 +103,13 @@ function Tablet({ w = 110, h = 150 }: { w?: number; h?: number }) {
       style={{
         width: w,
         height: h,
-        background: "#4a78d0",
+        background: "#7048e8",
         borderRadius: 12,
         padding: 7,
         boxSizing: "border-box",
       }}
     >
-      <div className="h-full w-full" style={{ background: "#eef4ff", borderRadius: 4 }} />
+      <div className="h-full w-full" style={{ background: "#f8f0fc", borderRadius: 4 }} />
     </div>
   );
 }
@@ -130,7 +130,6 @@ const respIntroOpener = opener6(
   "intro-to-responsive",
   ["responsive-design", "media-queries", "relative-units", "fluid-layouts"],
   <Smartphone size={50} />,
-  "red",
 );
 
 /* ---------- 57. desktop only ---------- */
@@ -287,7 +286,7 @@ function Stairs({ sc, viewport }: { sc: number; viewport?: boolean }) {
             top: 10 + top,
             width: px * sc,
             height: h,
-            background: "#14a395",
+            background: "#2f9e44",
             border: `3px solid ${FX.green}`,
             boxSizing: "border-box",
             fontSize: fs * 1.15,
@@ -330,7 +329,7 @@ function Stairs({ sc, viewport }: { sc: number; viewport?: boolean }) {
               top: -6,
               width: 300 * sc,
               height: 360,
-              background: "#7f9cf555",
+              background: "#9775fa55",
               border: `3px solid ${FX.purple}`,
               zIndex: 6,
             }}

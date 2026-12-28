@@ -908,7 +908,7 @@ const cTable = def("Centering guidance", (n) => (
           <tr key={r}>
             <td
               className="border border-[#868e96] p-3 text-[26px] font-bold"
-              style={{ color: "#f57aa5", width: 330 }}
+              style={{ color: "#da77f2", width: 330 }}
             >
               {r}
             </td>
@@ -1074,7 +1074,7 @@ const padBtns = (flex: boolean, vertical: boolean) =>
       >
         <Browser url="teamkind.app" h={520}>
           {flex ? (
-            <div className="mt-8 text-center text-[34px] font-bold" style={{ color: "#4a78d0" }}>
+            <div className="mt-8 text-center text-[34px] font-bold" style={{ color: "#7048e8" }}>
               What our customers have said
               <div
                 style={{
@@ -1099,7 +1099,7 @@ const padBtns = (flex: boolean, vertical: boolean) =>
                 <Btn
                   style={{
                     ...itm(FX.red, { padding: vertical ? "26px 20px" : "14px 70px" }),
-                    background: "#f57aa5",
+                    background: "#ffd43b",
                     color: "#212529",
                     fontSize: 28,
                     borderRadius: 40,
@@ -1156,7 +1156,7 @@ const vIcons = def("Vertical centering guidance — flexbox", (n) => (
             ◎
           </Dot>
         </div>
-        <Dot size={200} c="#14a395">
+        <Dot size={200} c="#2b8a3e">
           ⌂
         </Dot>
       </div>

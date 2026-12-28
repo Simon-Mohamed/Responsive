@@ -185,7 +185,7 @@ export function QHero({ mt = 60 }: { mt?: number }) {
   return (
     <div style={{ marginTop: mt, textAlign: "center", color: "#212529" }}>
       <div style={{ fontSize: 54, fontWeight: 800, lineHeight: 1.1 }}>
-        <span style={{ background: "#e1a6a9", color: "#fff", padding: "0 10px" }}>
+        <span style={{ background: "#9775fa", color: "#fff", padding: "0 10px" }}>
           Happier plants
         </span>{" "}
         for the
@@ -256,8 +256,8 @@ export function QBottom({
         <div style={{ marginTop: 10 }}>
           <Btn
             style={{
-              background: "#e1a6a9",
-              border: "2px solid #e1a6a9",
+              background: "#9775fa",
+              border: "2px solid #9775fa",
               padding: "4px 14px",
               fontSize: 14,
             }}
