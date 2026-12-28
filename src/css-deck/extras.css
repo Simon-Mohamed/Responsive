@@ -39,7 +39,7 @@
 .lab button[aria-pressed="true"],
 .story button[aria-pressed="true"] {
   background: #c92a2a;
-  border-color: #ff6b6b;
+  border-color: #eb827b;
 }
 .lab-code {
   margin: 0;
@@ -59,7 +59,7 @@
   flex: 1;
   box-sizing: border-box;
   padding: 18px;
-  border: 3px dashed #9775fa;
+  border: 3px dashed #e1a6a9;
   border-radius: 14px;
   background: rgb(151 117 250 / 0.12);
 }
@@ -105,7 +105,7 @@
 .chip.is-on {
   opacity: 1;
   background: #c92a2a;
-  border-color: #ff6b6b;
+  border-color: #eb827b;
   color: #fff;
 }
 
