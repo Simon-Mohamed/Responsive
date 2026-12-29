@@ -1,4 +1,4 @@
-import { day2 } from "./day-2";
+import { day2 } from "./day-2/index";
 import { day3 } from "./day-3";
 import type { Deck } from "@/presentation/types";
 
