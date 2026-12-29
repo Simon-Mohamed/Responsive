@@ -1,42 +1,62 @@
+import { useEffect, useRef } from "react";
 import { cover } from "@/components/slides/templates";
-import type { Deck } from "@/presentation/types";
-import { ecosystem } from "./ecosystem";
-import { intro } from "./intro";
-import { components } from "./components";
-import { layout } from "./layout";
-import { navigation } from "./navigation";
-import { responsive } from "./responsive";
-import { extras } from "./extras";
-import { forms } from "./forms";
-import { custom } from "./custom";
-import { interactive } from "./interactive";
-import { projectContent, projectFinal, projectInteractive, projectLayout } from "./project";
-import { utilities } from "./utilities";
+import { SlideLayout } from "@/presentation/SlideLayout";
+import type { Deck, SlideProps } from "@/presentation/types";
+import { CONTENT } from "./content";
+
+type Item = { t: string; h: string; init?: (root: HTMLElement) => void };
+
+function Body({ html, init }: { html: string; init?: Item["init"] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current!;
+    el.innerHTML = html;
+    init?.(el);
+  }, [html, init]);
+  return <div ref={ref} className="d2" />;
+}
 
 export const day2: Deck = {
   day: 2,
   slug: "day-2",
   title: "Bootstrap",
   slides: [
-    cover(
-      "d2-welcome",
-      "Ready-made layouts, components and utilities for responsive interfaces.",
-      "Bootstrap",
+    cover("d2-welcome", "From the CSS ecosystem to responsive interfaces with Bootstrap 5.3.", "Bootstrap"),
+    ...(CONTENT as Item[]).slice(1).map((s) => ({
+    id: "d2-" + s.t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, ""),
+    title: s.t,
+    component: (props: SlideProps) => (
+      <SlideLayout {...props} kicker="DAY 02">
+        <h2 className="d2-title">{s.t}</h2>
+        <div className="d2-wrap">
+          <Body html={s.h} init={s.init} />
+        </div>
+      </SlideLayout>
     ),
-    ...ecosystem,
-    ...intro,
-    ...layout,
-    ...projectLayout,
-    ...responsive,
-    ...utilities,
-    ...projectContent,
-    ...components,
-    ...navigation,
-    ...interactive,
-    ...projectInteractive,
-    ...forms,
-    ...custom,
-    ...extras,
-    ...projectFinal,
+  })),
+    {
+      id: "d2-closing",
+      title: "Thank you",
+      component: (props: SlideProps) => (
+        <SlideLayout {...props} theme="red" kicker="Information Technology Institute" cover>
+          <div className="cover-content">
+            <div className="slide-kicker cover-kicker">That’s a wrap for Day 02</div>
+            <h1 className="slide-title-lg">
+              Thank you
+              <br />
+              <span className="cover-title-soft">Questions?</span>
+            </h1>
+            <p className="slide-body-lg cover-description">
+              You can now set up Bootstrap, lay out a responsive page and style it with utilities.
+              Your task: finish the Learnify layout and check it on phone, tablet and desktop.
+            </p>
+            <div className="cover-status">
+              <span className="status-dot" />
+              <span className="slide-caption">Next: Bootstrap components</span>
+            </div>
+          </div>
+        </SlideLayout>
+      ),
+    },
   ],
 };
