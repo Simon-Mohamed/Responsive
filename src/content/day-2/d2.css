@@ -28,3 +28,6 @@ input[type=range]{accent-color:var(--r);width:100%}.ruler{display:flex;flex-wrap
 .d2-title:after{content:"";display:block;width:90px;height:6px;background:#c9252d;margin-top:8px}
 .d2-wrap{position:absolute;left:110px;right:110px;top:290px;bottom:135px;display:flex;flex-direction:column;justify-content:center;color:#1d1817}
 @media (orientation:portrait) and (max-width:700px){.slide-content h2.d2-title,.d2-wrap{position:static;font-size:28px}.d2-wrap{font-size:16px}.d2{zoom:1;width:auto}.d2 .cols,.d2 .row5,.d2 .flow{grid-template-columns:1fr}}
+.d2 .def span{display:inline-block;font-size:34px;font-weight:700;margin:0 8px 16px 0;border-bottom:5px solid transparent;color:#a99}
+.d2 .def span.on{color:#c9252d;border-color:#c9252d}
+.d2 .row5.three{grid-template-columns:repeat(3,1fr)}
