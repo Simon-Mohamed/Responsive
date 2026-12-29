@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { cover } from "@/components/slides/templates";
 import { SlideLayout } from "@/presentation/SlideLayout";
 import type { Deck, SlideProps } from "@/presentation/types";
 import { CONTENT } from "./content";
@@ -19,8 +20,10 @@ export const day2: Deck = {
   day: 2,
   slug: "day-2",
   title: "Bootstrap",
-  slides: (CONTENT as Item[]).map((s, i) => ({
-    id: i === 0 ? "d2-welcome" : "d2-" + s.t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, ""),
+  slides: [
+    cover("d2-welcome", "From the CSS ecosystem to responsive interfaces with Bootstrap 5.3.", "Bootstrap"),
+    ...(CONTENT as Item[]).slice(1).map((s) => ({
+    id: "d2-" + s.t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, ""),
     title: s.t,
     component: (props: SlideProps) => (
       <SlideLayout {...props} kicker="DAY 02">
@@ -31,4 +34,29 @@ export const day2: Deck = {
       </SlideLayout>
     ),
   })),
+    {
+      id: "d2-closing",
+      title: "Thank you",
+      component: (props: SlideProps) => (
+        <SlideLayout {...props} theme="red" kicker="Information Technology Institute" cover>
+          <div className="cover-content">
+            <div className="slide-kicker cover-kicker">That’s a wrap for Day 02</div>
+            <h1 className="slide-title-lg">
+              Thank you
+              <br />
+              <span className="cover-title-soft">Questions?</span>
+            </h1>
+            <p className="slide-body-lg cover-description">
+              You can now set up Bootstrap, lay out a responsive page and style it with utilities.
+              Your task: finish the Learnify layout and check it on phone, tablet and desktop.
+            </p>
+            <div className="cover-status">
+              <span className="status-dot" />
+              <span className="slide-caption">Next: Bootstrap components</span>
+            </div>
+          </div>
+        </SlideLayout>
+      ),
+    },
+  ],
 };
